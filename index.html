@@ -108,6 +108,72 @@ summary{cursor:pointer;font-weight:650;padding:10px 0;line-height:1.45}
  .fhead .fu{grid-column:1/-1}
  .fhead .fw{grid-column:1/-1}
 }
+
+/* Simulador de receta */
+input[type=date]{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);min-height:42px}
+.rxsteps{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 8px}
+.rxstepbtn{flex:1 1 118px;background:var(--chip);color:var(--ink);border:1.5px solid transparent;border-radius:12px;padding:9px 10px;font-weight:650;font-size:14px;line-height:1.3}
+.rxstepbtn.on{border-color:var(--acc);background:var(--card);box-shadow:inset 0 0 0 1px var(--acc)}
+.rxbar{height:8px;border-radius:99px;background:var(--chip);overflow:hidden;margin:8px 0 16px}
+.rxbar i{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .3s}
+.rxwrap{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px;align-items:start}
+.rxside{position:sticky;top:76px}
+.rxstep{display:none}.rxstep.on{display:block;animation:fade .25s ease}
+.rxmed{border:1.5px solid var(--line);border-radius:16px;padding:15px;margin:12px 0;background:var(--card)}
+.rxmed h4{margin:0 0 4px}
+.rxalert{border-radius:12px;padding:11px 14px;margin:10px 0;line-height:1.55;font-size:15px;display:none}
+.rxalert.show{display:block}
+.rxalert.bad{background:rgba(215,0,21,.1);border:1px solid var(--bad)}
+.rxalert.warn{background:rgba(178,80,0,.12);border:1px solid var(--warn)}
+.rxalert.ok{background:rgba(36,138,61,.1);border:1px solid var(--ok)}
+.rxresults{display:grid;gap:7px;margin:10px 0}
+.rxresult{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;flex-wrap:wrap;width:100%}
+.rxresult:hover{border-color:var(--acc)}
+.rxresult .rc{display:block;font-size:13px;color:var(--acc2);font-weight:650}
+.semaforo{border-radius:16px;padding:15px 17px;font-weight:750;font-size:17px;line-height:1.4;margin:12px 0;border:1.5px solid var(--line);background:var(--card)}
+.semaforo small{display:block;font-weight:550;font-size:14.5px;margin-top:4px}
+.semaforo.ok{border-color:var(--ok);background:rgba(36,138,61,.12)}
+.semaforo.warn{border-color:var(--warn);background:rgba(178,80,0,.13)}
+.semaforo.bad{border-color:var(--bad);background:rgba(215,0,21,.1)}
+.rxcheck{list-style:none;padding:0;margin:10px 0}
+.rxcheck li{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.5}
+.rxcheck li:last-child{border-bottom:0}
+.rxcheck .st{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;margin-top:1px}
+.rxcheck .st.ok{background:var(--ok)}.rxcheck .st.bad{background:var(--bad)}.rxcheck .st.warn{background:var(--warn)}
+.rxcalc{background:var(--win);border:1px dashed var(--line);border-radius:12px;padding:11px 14px;margin:10px 0;font-size:15px;line-height:1.6}
+.rxpreview{background:#fff;color:#1d1d1f;border:1px solid #d2d2d7;border-radius:14px;padding:26px clamp(16px,4vw,38px);margin:16px 0;box-shadow:0 10px 34px rgba(20,30,60,.14);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rxpreview .rxp-banner{background:#b25000;color:#fff;font-weight:800;text-align:center;border-radius:8px;padding:8px 10px;letter-spacing:.02em;margin-bottom:18px}
+.rxpreview h3{margin:0 0 2px;font-size:22px;color:#1d1d1f}
+.rxpreview h4{margin:18px 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:#5f5f66}
+.rxpreview p,.rxpreview li{font-size:15px;line-height:1.6;color:#1d1d1f}
+.rxpreview .rxp-head{border-bottom:2px solid #1d1d1f;padding-bottom:12px}
+.rxpreview .rxp-med{border-top:1px solid #d2d2d7;padding:10px 0}
+.rxpreview .rxp-sign{margin-top:34px}
+.rxpreview .rxp-line{border-top:1px solid #1d1d1f;width:min(320px,80%);margin-top:36px;padding-top:6px}
+.rxpreview .rxp-foot{border-top:1px solid #d2d2d7;margin-top:20px;padding-top:10px;font-size:13px;color:#5f5f66}
+.rxnav{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.rxnav .btn{flex:1 1 150px}
+@media(max-width:900px){
+ .rxwrap{grid-template-columns:minmax(0,1fr)}
+ .rxside{position:static;order:2}
+}
+@media print{
+ body{background:#fff;padding:0}
+ .win{box-shadow:none;border:0;border-radius:0;overflow:visible}
+ .toolbar,#progress,#sidebar{display:none!important}
+ .layout{display:block}
+ main{padding:0;max-width:none}
+ section.page{display:none!important}
+ section#receta{display:block!important}
+ #receta>*:not(.rxwrap){display:none!important}
+ .rxwrap{display:block}
+ .rxwrap>*:not(.rxmain){display:none!important}
+ .rxmain>*:not(.rxstep){display:none!important}
+ .rxstep{display:none!important}
+ .rxstep#rxStep5{display:block!important}
+ #rxStep5>*:not(#rxPreviewWrap){display:none!important}
+ .rxpreview{box-shadow:none;border:0;margin:0}
+}
 </style>
 </head>
 <body>
@@ -125,6 +191,7 @@ summary{cursor:pointer;font-weight:650;padding:10px 0;line-height:1.45}
  <button class="navbtn on" data-go="inicio"><span class="ic">⌂</span>Inicio y ruta de estudio</button>
  <button class="navbtn" data-go="cursos"><span class="ic">✓</span>Tus cursos EDUC@DS</button>
  <button class="navbtn" data-go="farmacos"><span class="ic">Rx</span>Fármacos: fichas y dosis</button>
+ <button class="navbtn" data-go="receta"><span class="ic">✎</span>Simulador de receta</button>
  <h2>Módulos</h2>
  <button class="navbtn" data-go="m1"><span class="ic">1</span>Estado actual y antecedentes</button>
  <button class="navbtn" data-go="m2"><span class="ic">2</span>Marco normativo y ético</button>
@@ -402,36 +469,9 @@ summary{cursor:pointer;font-weight:650;padding:10px 0;line-height:1.45}
   <div class="card"><b>Reglas de forma</b>Sin tachaduras ni enmendaduras que hagan dudar de su autenticidad; no usar papel reutilizado con información que cause errores. Puede incluir indicaciones no farmacológicas. Se puede surtir en cualquier botica, droguería o farmacia legalmente instalada.</div>
  </div>
  <p>Esto se suma a lo general del Reglamento de Insumos para la Salud (arts. 28–32): receta con nombre, domicilio y cédula de quien prescribe, fecha y firma; dosis, presentación, vía, frecuencia y duración; denominación genérica (en instituciones públicas, solo genéricos del compendio/catálogo aplicable).</p>
- <h3>Simulador · Arma la receta y detecta lo que falta</h3>
- <p>Completa los campos como si fuera una receta real de modalidad C. Al validar, la guía te dice qué datos faltan o están incompletos. Deja algunos vacíos a propósito la primera vez para ver el detector trabajar.</p>
- <div class="card">
-  <div class="row">
-   <div><label class="f" for="rPresc">Nombre de quien prescribe</label><input type="text" id="rPresc" placeholder="Ej. Lic. Enf. …"></div>
-   <div><label class="f" for="rCed">Cédula / autorización provisional</label><input type="text" id="rCed" placeholder="Número"></div>
-   <div><label class="f" for="rInst">Profesión e institución de estudios</label><input type="text" id="rInst" placeholder="Licenciatura en Enfermería, UAA"></div>
-  </div>
-  <div class="row">
-   <div><label class="f" for="rDom">Domicilio del establecimiento</label><input type="text" id="rDom" placeholder="Centro de salud…, Aguascalientes"></div>
-   <div><label class="f" for="rFecha">Fecha de emisión y vigencia</label><input type="text" id="rFecha" placeholder="18/12/2026 · vigencia …"></div>
-   <div><label class="f" for="rMod">Modalidad</label><select id="rMod"><option value="">Selecciona…</option><option value="I">I · Inicial o autónoma</option><option value="C">C · Colaborativa</option></select></div>
-  </div>
-  <div class="row">
-   <div><label class="f" for="rColab">Si es C: profesional que autorizó + cédula + fecha</label><input type="text" id="rColab" placeholder="Nombre, cédula, fecha"></div>
-   <div><label class="f" for="rPac">Paciente (nombre completo)</label><input type="text" id="rPac" placeholder="Nombre"></div>
-   <div><label class="f" for="rPacDatos">Fecha de nacimiento, edad y peso</label><input type="text" id="rPacDatos" placeholder="Ej. 03/05/1990 · 36 años · 70 kg"></div>
-  </div>
-  <div class="row">
-   <div><label class="f" for="rMed">Denominación genérica</label><input type="text" id="rMed" placeholder="Ej. metformina"></div>
-   <div><label class="f" for="rClave">Clave CNIS</label><input type="text" id="rClave" placeholder="Clave del compendio"></div>
-   <div><label class="f" for="rPres">Presentación: cantidad, forma, vía, concentración, contenido</label><input type="text" id="rPres" placeholder="1 caja, tabletas, oral, … mg, … tabletas"></div>
-  </div>
-  <div class="row">
-   <div><label class="f" for="rDosis">Dosis, frecuencia y duración</label><input type="text" id="rDosis" placeholder="… cada … h por … días"></div>
-   <div><label class="f" for="rFirma">Firma autógrafa o electrónica validable</label><select id="rFirma"><option value="">Selecciona…</option><option value="si">Sí, firmada</option><option value="no">Todavía no</option></select></div>
-  </div>
-  <button class="btn" id="rBtn">Validar receta</button>
-  <div class="feedback" id="rOut"></div>
- </div>
+ <h3>Simulador de receta: practícala paso a paso</h3>
+ <p>Esto ya no es solo un validador: es un <b>constructor de receta guiado</b> en su propio apartado. Armas la receta en 5 pasos (quién prescribe, paciente, modalidad y fármaco, indicación y dosis, revisión), con buscador de los 150 fármacos, validación en vivo contra tu rol (licenciado, pasante o ERA/EPA), cálculo de la cantidad a surtir, lista de cotejo del numeral DÉCIMO PRIMERO, vista previa como documento, ejemplos precargados y un modo reto con errores intencionales.</p>
+ <div class="note ok"><b>¿Quieres practicar que tu receta quede bien hecha?</b> Entra al simulador, carga el ejemplo autónomo o el colaborativo, y luego intenta el modo reto: una receta con errores que tienes que encontrar antes de ver la respuesta. Todo con datos inventados; nada se guarda.<div class="row"><button class="btn" data-go="receta">Abrir el Simulador de receta →</button></div></div>
  <h3>Registro y trazabilidad: que se pueda seguir el rastro</h3>
  <p>Como en el módulo 5 de tu curso principal, una prescripción segura se puede rastrear completa: valoración y diagnóstico o problema, modalidad (y datos de quien autorizó si es colaborativa), denominación genérica con clave CNIS, presentación, dosis, frecuencia, duración, educación dada, seguimiento acordado y respuesta o reacción adversa si aparece. Registra en el expediente el mismo día, sin tachaduras; si corriges, deja constancia legible de qué cambió, cuándo y quién. Esa trazabilidad protege al paciente (el siguiente profesional entiende qué pasó) y te protege a ti.</p>
  <div class="quizbox" data-q="10,11"></div>
@@ -579,6 +619,7 @@ summary{cursor:pointer;font-weight:650;padding:10px 0;line-height:1.45}
  <h2>Fármacos: fichas, clases y dosis</h2>
  <p class="lead">Aquí está, medicamento por medicamento, toda la lista del Acuerdo del DOF del 21 de octubre de 2025 (numeral NOVENO, grupos 1 a 22 y Categoría VI Nutriología): <b>150 fichas</b>, una por denominación genérica, sin duplicar los que aparecen en varios grupos. Cada ficha dice qué es (su clase: AINE, antihistamínico, IECA…), para qué se usa en primer nivel, cómo actúa, su dosis habitual, riesgos, cuidados de enfermería y —en lenguaje llano, sin siglas que interpretar— <b>quién puede recetarlo</b>.</p>
  <div class="note warn"><b>Dosis de estudio y referencia, no receta automática.</b> Verifica siempre la presentación y clave en el CNIS vigente, la Guía de Práctica Clínica del padecimiento y la valoración de esa persona (peso, edad, embarazo, riñón, hígado, alergias y otros medicamentos). Estar en la lista del DOF no autoriza cualquier indicación ni cualquier dosis. La lista base es el Acuerdo DOF 2025. Y sí: el antiguo <b>Cuadro Básico y Catálogo de Medicamentos</b> hoy es el <b>Compendio Nacional de Insumos para la Salud (CNIS)</b>, versión 2025 publicada en el DOF el 26 de abril de 2025; este apartado funciona como ese cuadro consultable, con la <b>clave CNIS</b> en cada ficha cruzada con la modalidad del Acuerdo 2025. Ojo: manuales viejos basados en el acuerdo de 2017 (por ejemplo, manuales universitarios que circulan en Scribd) <b>ya no son la lista vigente</b>. No hay ningún Excel en tus cursos: lo que recordabas es el PDF <b>«Fichas Técnicas de Medicamentos para Prescripción por Personas Licenciadas en Enfermería», versión 2026, Secretaría de Salud/DGCES</b>, del módulo 4 de tu curso principal. Trae 52 fichas (grupos 1, 3 y 4, y parciales 5 y 6); esos fármacos llevan en su ficha la marca <b>«Ficha técnica DGCES 2026»</b> con su clave CNIS. Los demás se contrastaron con el CNIS versión 2025, Guías de Práctica Clínica CENETEC y la Lista Modelo OMS, y también dicen su fuente. Verificado el 18 de diciembre de 2026.</div>
+ <div class="note ok"><b>¿Y cómo se receta, ya en el papel?</b> En el <b>Simulador de receta</b> armas la receta completa paso a paso con cualquiera de estos 150 fármacos: modalidad según tu rol, clave CNIS, dosis, cantidad a surtir y lista de cotejo en vivo. También puedes abrir una ficha y tocar «Practicar receta con este fármaco».<div class="row"><button class="btn" data-go="receta">Ir al Simulador de receta →</button></div></div>
  <h3>Quién puede recetar cada fármaco, sin siglas</h3>
  <div class="grid">
   <div class="card"><span class="who i">I · Lo puedes indicar tú</span><p><b>Prescripción inicial o autónoma</b> del licenciado en Enfermería: tras valoración clínica completa, sin autorización médica, dentro de tus competencias y solo en atención primaria del Sistema Nacional de Salud. Ejemplo: <b>paracetamol (I)</b> para dolor o fiebre tras valorar la causa.</p></div>
@@ -609,6 +650,145 @@ summary{cursor:pointer;font-weight:650;padding:10px 0;line-height:1.45}
   <div id="farList"></div>
  </div>
  <p class="small">Toca un fármaco para abrir su ficha completa. Orden alfabético. Si un medicamento aparece en más de un grupo del DOF, su ficha muestra cada grupo con su modalidad por separado. Los grupos 2 Anestesia, 16 Oncología y 19 Psiquiatría están marcados «No aplica» en el Acuerdo y por eso no tienen fichas; las vacunas (Grupo 22) se rigen por el Programa de Vacunación Universal.</p>
+</section>
+
+<section class="page" id="receta">
+ <h2>Simulador de receta</h2>
+ <p class="lead">Arma una receta paso a paso, como la que entregarías en tu centro de salud, y la guía te va diciendo en vivo qué falta, qué está mal y si la modalidad que elegiste sí te toca a ti según tu rol. Al final ves la receta terminada, ordenada como documento.</p>
+ <div class="note warn"><b>Simulador de práctica: no es una receta válida.</b> No metas datos reales de pacientes; practica con datos inventados. Todo lo que escribas queda solo en esta pestaña de tu navegador: nada se envía ni se guarda en ningún servidor, y los datos del paciente no se guardan en el navegador. La lista de cotejo sigue el numeral <b>DÉCIMO PRIMERO</b> del Acuerdo del DOF del 21 de octubre de 2025.</div>
+ <h3>Empieza con un ejemplo o desde cero</h3>
+ <div class="quickrow">
+  <button class="quickbtn" id="rxEx1">Ejemplo 1 · Autónoma correcta (paracetamol I)</button>
+  <button class="quickbtn" id="rxEx2">Ejemplo 2 · Colaborativa con plan médico (insulina C)</button>
+  <button class="quickbtn" id="rxEx3">Ejemplo 3 · Receta con errores (para corregir)</button>
+  <button class="quickbtn" id="rxReto">🎯 Modo reto: encuentra los errores</button>
+  <button class="quickbtn" id="rxClear">Limpiar y empezar de cero</button>
+ </div>
+ <div class="feedback" id="rxExplain"></div>
+ <div class="card" id="rxRetoBox" style="display:none">
+  <h3 style="margin-top:4px">🎯 Modo reto</h3>
+  <p>Abajo quedó cargada una receta con errores intencionales. Recorre los 5 pasos y la vista previa, y marca aquí todo lo que esté mal <b>antes</b> de ver la respuesta. La lista de cotejo está oculta mientras dura el reto, para que no te sople.</p>
+  <div id="rxRetoOpts"></div>
+  <div class="row"><button class="btn" id="rxRetoCheck">Revisar mi respuesta</button>
+  <button class="btn ghost" id="rxRetoExit">Salir del reto</button></div>
+  <div class="feedback" id="rxRetoOut"></div>
+ </div>
+ <div class="rxsteps" role="tablist" aria-label="Pasos del simulador">
+  <button class="rxstepbtn on" data-rxstep="1">1 · Quién prescribe</button>
+  <button class="rxstepbtn" data-rxstep="2">2 · Paciente</button>
+  <button class="rxstepbtn" data-rxstep="3">3 · Modalidad y fármaco</button>
+  <button class="rxstepbtn" data-rxstep="4">4 · Indicación y dosis</button>
+  <button class="rxstepbtn" data-rxstep="5">5 · Revisión y vista previa</button>
+ </div>
+ <div class="rxbar"><i id="rxBar"></i></div>
+ <div class="rxwrap">
+ <div class="rxmain">
+  <div class="rxstep on" id="rxStep1">
+   <h3 style="margin-top:6px">Paso 1 · ¿Quién prescribe?</h3>
+   <p>Tu rol cambia lo que puedes indicar. Elige el que tendrás cuando recetes: la validación de modalidad se ajusta a eso.</p>
+   <label class="f" for="rxRol">Tu rol</label>
+   <select id="rxRol">
+    <option value="lic">Licenciado(a) en Enfermería con cédula</option>
+    <option value="pasante">Pasante en servicio social (autorización provisional)</option>
+    <option value="era">ERA / EPA (rol ampliado o práctica avanzada)</option>
+   </select>
+   <div class="rxalert warn show" id="rxRolNote"></div>
+   <div class="row">
+    <div><label class="f" for="rxPresc">Nombre completo de quien prescribe</label><input type="text" id="rxPresc" placeholder="Ej. Lic. Enf. Nombre Apellido Apellido" autocomplete="off"></div>
+    <div><label class="f" for="rxCed" id="rxCedLabel">Cédula profesional</label><input type="text" id="rxCed" placeholder="Número de cédula" autocomplete="off"></div>
+   </div>
+   <label class="f" for="rxInst">Profesión e institución donde cursaste la licenciatura</label>
+   <input type="text" id="rxInst" placeholder="Ej. Licenciatura en Enfermería, Universidad Autónoma de Aguascalientes" autocomplete="off">
+   <label class="f" for="rxDom">Domicilio completo del establecimiento (atención primaria, Sistema Nacional de Salud)</label>
+   <input type="text" id="rxDom" placeholder="Ej. Centro de Salud …, calle y número, colonia, municipio, Aguascalientes" autocomplete="off">
+   <label class="f" for="rxFirma">Firma (solo práctica: escribe tu nombre como lo firmarías)</label>
+   <input type="text" id="rxFirma" placeholder="Ej. Nombre Apellido" autocomplete="off">
+   <p class="small">En la receta real la firma debe ser autógrafa o electrónica validable. Aquí basta escribirla para practicar dónde va.</p>
+  </div>
+  <div class="rxstep" id="rxStep2">
+   <h3 style="margin-top:6px">Paso 2 · Paciente</h3>
+   <p>Datos inventados, siempre. La fecha de nacimiento calcula la edad sola; el peso importa porque muchas dosis se ajustan por kilo.</p>
+   <label class="f" for="rxPac">Nombre completo del paciente (de práctica)</label>
+   <input type="text" id="rxPac" placeholder="Ej. Paciente de Práctica Uno" autocomplete="off">
+   <div class="row">
+    <div><label class="f" for="rxNac">Fecha de nacimiento</label><input type="date" id="rxNac"></div>
+    <div><label class="f" for="rxEdad">Edad (años)</label><input type="number" id="rxEdad" min="0" max="130" step="any" placeholder="Se calcula de la fecha"></div>
+    <div><label class="f" for="rxPeso">Peso (kg)</label><input type="number" id="rxPeso" min="0" step="any" placeholder="Ej. 68"></div>
+   </div>
+   <label class="f" for="rxAlergias">Alergias conocidas (práctica, para alertas educativas)</label>
+   <input type="text" id="rxAlergias" placeholder="Ej. penicilina, AINE… o escribe: ninguna conocida" autocomplete="off">
+   <label class="f" for="rxEmb">Embarazo / lactancia (práctica, para alertas educativas)</label>
+   <select id="rxEmb">
+    <option value="">Selecciona…</option>
+    <option value="noaplica">No aplica</option>
+    <option value="no">No está embarazada ni lactando</option>
+    <option value="embarazo">Embarazo</option>
+    <option value="lactancia">Lactancia</option>
+    <option value="ambos">Embarazo y lactancia</option>
+    <option value="nosabe">No se sabe / no se ha preguntado</option>
+   </select>
+   <p class="small">Alergias y embarazo no van impresos en la receta, pero sí deben estar valorados y en el expediente antes de prescribir. Aquí sirven para que el simulador te avise si algo choca con el fármaco elegido.</p>
+  </div>
+  <div class="rxstep" id="rxStep3">
+   <h3 style="margin-top:6px">Paso 3 · Modalidad y fármaco</h3>
+   <p>Busca entre las <b>150 denominaciones</b> de la lista del Acuerdo. Al elegir una, se autocompletan su denominación genérica, clase, grupo, clave CNIS y quién puede recetarla en lenguaje llano. Puedes agregar más de un medicamento.</p>
+   <label class="f" for="rxSearch">Buscar fármaco por nombre o clase</label>
+   <input type="search" id="rxSearch" placeholder="Ej. paracetamol, insulina, dicloxacilina, AINE, IECA…" autocomplete="off">
+   <div class="rxresults" id="rxResults"></div>
+   <div id="rxMeds3"></div>
+   <div class="card" id="rxColabBox" style="display:none">
+    <h4 style="margin-top:4px">Modalidad C · ¿Quién prescribió o autorizó inicialmente?</h4>
+    <p class="small">En toda receta colaborativa se anotan estos tres datos. Sin diagnóstico o plan médico previo no hay modalidad C válida: toca referir.</p>
+    <div class="row">
+     <div><label class="f" for="rxColabNom">Nombre del profesional que autorizó</label><input type="text" id="rxColabNom" placeholder="Ej. Dr(a). Nombre Apellido" autocomplete="off"></div>
+     <div><label class="f" for="rxColabCed">Su cédula profesional</label><input type="text" id="rxColabCed" placeholder="Número de cédula" autocomplete="off"></div>
+     <div><label class="f" for="rxColabFecha">Fecha de la prescripción/autorización inicial</label><input type="date" id="rxColabFecha"></div>
+    </div>
+   </div>
+   <label class="check" id="rxPasanteBox" style="display:none"><input type="checkbox" id="rxPasanteOk"><span><b>Soy pasante y confirmo las condiciones:</b> en mi establecimiento de servicio social no hay médico, médico homeópata, cirujano dentista ni licenciado en Enfermería que pueda valorar, diagnosticar y prescribir, y esta receta da continuidad a un tratamiento indicado previamente. Solo modalidades I y C; nunca ERA/EPA.</span></label>
+  </div>
+  <div class="rxstep" id="rxStep4">
+   <h3 style="margin-top:6px">Paso 4 · Indicación y dosis de cada fármaco</h3>
+   <p>Completa cómo se surte y cómo se toma. El simulador calcula la cantidad total del tratamiento paso a paso para que verifiques que lo que mandas surtir sí alcanza (y no sobra de más).</p>
+   <div id="rxMeds4"></div>
+   <div class="row">
+    <div><label class="f" for="rxEmision">Fecha de emisión</label><input type="date" id="rxEmision"></div>
+    <div><label class="f" for="rxVigencia">Vigencia de la receta</label><input type="date" id="rxVigencia"></div>
+   </div>
+   <label class="f" for="rxNoFarm">Indicaciones no farmacológicas (opcionales, pero casi siempre ayudan)</label>
+   <textarea id="rxNoFarm" rows="3" placeholder="Ej. alimentación, actividad física, higiene, autocuidado, cuándo regresar, referencia…"></textarea>
+   <div class="quickrow">
+    <button class="quickbtn" data-rxchip="Alimentación: ">+ Alimentación</button>
+    <button class="quickbtn" data-rxchip="Actividad física: ">+ Ejercicio</button>
+    <button class="quickbtn" data-rxchip="Higiene y autocuidado: ">+ Higiene/autocuidado</button>
+    <button class="quickbtn" data-rxchip="Regresar de inmediato si: ">+ Señales de alarma</button>
+    <button class="quickbtn" data-rxchip="Cita de control: ">+ Cita de control</button>
+   </div>
+  </div>
+  <div class="rxstep" id="rxStep5">
+   <h3 style="margin-top:6px">Paso 5 · Revisión y vista previa</h3>
+   <div id="rxSemaforo5"></div>
+   <div id="rxCheck5"></div>
+   <div id="rxPreviewWrap"><div class="rxpreview" id="rxPreview"></div></div>
+   <div class="row">
+    <button class="btn" id="rxPrint">⬇ Descargar vista previa para imprimir / guardar PDF</button>
+   </div>
+   <p class="small">El botón descarga la vista previa como archivo HTML con su aviso de práctica: ábrelo en tu navegador y desde ahí imprímelo o guárdalo como PDF. También puedes imprimir esta página con Ctrl+P o Cmd+P estando en este paso: solo sale la vista previa. Recuerda: sin tachaduras ni enmendaduras, denominación genérica, clave CNIS y modalidad anotada; y la receta real va en el formato institucional de tu establecimiento.</p>
+  </div>
+  <div class="rxnav">
+   <button class="btn ghost" id="rxPrev">← Anterior</button>
+   <button class="btn" id="rxNext">Siguiente →</button>
+  </div>
+ </div>
+ <aside class="rxside" aria-label="Lista de cotejo en vivo">
+  <div id="rxSemaforo"></div>
+  <div class="card" style="margin:0">
+   <h3 style="margin-top:4px">Lista de cotejo en vivo</h3>
+   <p class="small">Numeral DÉCIMO PRIMERO del Acuerdo DOF 21/oct/2025, más modalidad contra tu rol. Se actualiza mientras escribes.</p>
+   <div id="rxCheck"></div>
+  </div>
+ </aside>
+ </div>
 </section>
 
 <section class="page" id="banco">
@@ -690,7 +870,7 @@ function themeLabel(){var d=document.documentElement.dataset.theme==="dark"||(!d
 $("#themeBtn").addEventListener("click",function(){var cur=document.documentElement.dataset.theme;var dark=cur==="dark"||(!cur&&matchMedia("(prefers-color-scheme: dark)").matches);var next=dark?"light":"dark";document.documentElement.dataset.theme=next;try{localStorage.setItem("guia-farma:theme",next)}catch(e){}themeLabel();});
 themeLabel();
 /* Avance */
-var MODULES=["1 · Estado actual y antecedentes","2 · Marco normativo y ético","3 · CNIS y modalidades","4 · Farmacología clínica esencial","5 · Cálculo seguro de dosis","6 · Prescripción razonada y receta","7 · Grupos terapéuticos","8 · Poblaciones especiales","9 · Prescripción segura y farmacovigilancia","10 · Cuidados y adherencia","Fármacos: fichas y dosis","Banco de preguntas","Casos integradores","Flashcards"];
+var MODULES=["1 · Estado actual y antecedentes","2 · Marco normativo y ético","3 · CNIS y modalidades","4 · Farmacología clínica esencial","5 · Cálculo seguro de dosis","6 · Prescripción razonada y receta","7 · Grupos terapéuticos","8 · Poblaciones especiales","9 · Prescripción segura y farmacovigilancia","10 · Cuidados y adherencia","Fármacos: fichas y dosis","Simulador de receta","Banco de preguntas","Casos integradores","Flashcards"];
 var done={};try{done=JSON.parse(localStorage.getItem("guia-farma:done")||"{}")}catch(e){done={}}
 function renderProgress(){var n=MODULES.filter(function(m){return done[m]}).length;$("#homeProgress").textContent=n+" de "+MODULES.length+" bloques terminados ("+Math.round(n/MODULES.length*100)+"%).";document.querySelector("#progress i").style.width=(n/MODULES.length*100)+"%";}
 MODULES.forEach(function(m){var l=document.createElement("label");l.className="check";var c=document.createElement("input");c.type="checkbox";c.checked=!!done[m];c.addEventListener("change",function(){done[m]=c.checked;try{localStorage.setItem("guia-farma:done",JSON.stringify(done))}catch(e){}renderProgress();});l.appendChild(c);l.appendChild(document.createTextNode(m));$("#homeCheck").appendChild(l);});
@@ -757,21 +937,7 @@ $("#dBtn").addEventListener("click",function(){
  var total=t*v*d,cajas=Math.ceil(total/caja);
  show("dOut","<b>Total del tratamiento:</b> "+t+" × "+v+" tomas/día × "+d+" días = <b>"+total+" tabletas</b>.<br><b>A surtir:</b> "+cajas+" caja(s) de "+caja+" tabletas ("+(cajas*caja)+" tabletas; sobran "+(cajas*caja-total)+"). En la receta anota cantidad de presentaciones, forma, vía, concentración y contenido.");
 });
-/* Validador de receta */
-$("#rBtn").addEventListener("click",function(){
- var faltan=[];
- function req(id,nombre){if(!$("#"+id).value.trim())faltan.push(nombre);}
- req("rPresc","nombre de quien prescribe");req("rCed","cédula o autorización provisional");req("rInst","profesión e institución de estudios");
- req("rDom","domicilio completo del establecimiento");req("rFecha","fecha de emisión y vigencia");
- if(!$("#rMod").value)faltan.push("modalidad de prescripción (I o C)");
- if($("#rMod").value==="C"&&!$("#rColab").value.trim())faltan.push("en modalidad C: nombre, cédula y fecha del profesional que prescribió/autorizó inicialmente");
- req("rPac","nombre completo del paciente");req("rPacDatos","fecha de nacimiento, edad y peso del paciente");
- req("rMed","denominación genérica");req("rClave","clave CNIS");req("rPres","cantidad de presentaciones, forma farmacéutica, vía, concentración y contenido");
- req("rDosis","dosis, frecuencia y duración del tratamiento");
- if($("#rFirma").value!=="si")faltan.push("firma autógrafa o electrónica validable");
- if(faltan.length){show("rOut","<b>Todavía no se puede entregar.</b> Faltan "+faltan.length+" dato(s):<br>• "+faltan.join("<br>• ")+"<br>Además recuerda: sin tachaduras ni enmendaduras, y nunca en papel reutilizado con información que cause errores.");}
- else{show("rOut","<b>Receta completa según el numeral DÉCIMO PRIMERO.</b> Antes de entregarla: verifica que la modalidad coincida con la lista del DOF, que la dosis sea correcta para ese paciente (peso, edad, función renal/hepática, alergias), regístrala en el expediente y educa al paciente con teach-back.");}
-});
+/* El validador de receta creció a simulador completo: ver apartado Simulador de receta. */
 </script>
 <script>
 "use strict";
@@ -1004,7 +1170,7 @@ function renderFarmacos(){
    +'<div class="fitem"><b>Cuidados de enfermería</b><p>'+esc(f.cu)+'</p></div>'
    +'<div class="fitem"><b>Embarazo y lactancia</b><p>'+esc(f.e)+'</p></div>'
    +'<div class="fitem"><b>Fuente de esta ficha y clave CNIS</b><p>'+esc(f.src)+'<br><b>Clave(s) CNIS:</b> '+esc(f.clave)+'</p></div>'
-   +'</div></div></div>';
+   +'</div><div class="row"><button type="button" class="btn small" data-rxpractice="'+esc(f.n)+'">✎ Practicar receta con este fármaco</button></div></div></div>';
  }).join("");
  document.querySelector("#farList").innerHTML=html||'<div class="card" style="margin:14px">Sin resultados con ese filtro. Prueba con el nombre genérico, la clase (AINE, antihistamínico, IECA…) o limpia los filtros.</div>';
 
@@ -1059,6 +1225,418 @@ renderFarmacos();
 Array.prototype.forEach.call(document.querySelectorAll("[data-go]:not(.navbtn)"),function(b){
  b.addEventListener("click",function(){go(b.dataset.go);});
 });
+</script>
+<script>
+"use strict";
+/* Simulador de receta: práctica guiada paso a paso.
+   No guarda datos del paciente: todo vive en memoria de esta pestaña. */
+var rxMeds=[],rxStep=1,rxReto=false;
+function rxEl(id){return document.querySelector("#"+id);}
+function rxVal(id){var e=rxEl(id);return e?e.value.trim():"";}
+function rxSet(id,v){var e=rxEl(id);if(e)e.value=v;}
+function rxToday(offset){var d=new Date();d.setDate(d.getDate()+(offset||0));return d.toISOString().slice(0,10);}
+function rxFmtDate(s){if(!s)return "—";var p=s.split("-");if(p.length!==3)return s;return p[2]+"/"+p[1]+"/"+p[0];}
+function rxAgeFrom(s){if(!s)return null;var b=new Date(s+"T00:00:00"),n=new Date();if(isNaN(b)||b>n)return null;var a=n.getFullYear()-b.getFullYear();var m=n.getMonth()-b.getMonth();if(m<0||(m===0&&n.getDate()<b.getDate()))a--;return a;}
+function rxDrug(name){for(var i=0;i<FARMACOS.length;i++)if(FARMACOS[i].n===name)return FARMACOS[i];return null;}
+function rxModeOf(f){return f.occ.length?f.occ[0][1]:"I";}
+function rxGroupsOf(f){return f.occ.map(function(o){return o[0];}).join(" · ");}
+function rxNewMed(f){
+ var via=/vía oral|via oral/i.test(f.d)?"Oral":(/subcut/i.test(f.d)?"Subcutánea":(/tópic/i.test(f.d)?"Tópica":""));
+ var forma=/tableta/i.test(f.d)?"Tabletas":(/cápsula/i.test(f.d)?"Cápsulas":(/suspensión/i.test(f.d)?"Suspensión":(/crema/i.test(f.d)?"Crema":(/gotas/i.test(f.d)?"Gotas":""))));
+ var clave=/^sin cédula/i.test(f.clave)?"":f.clave.split(",")[0].trim();
+ return {name:f.n,clave:clave,modalidad:rxModeOf(f)==="I"?"I":"C",cantidad:"",forma:forma,via:via,conc:"",dosis:"",unidades:"",frecTipo:"h",frec:"",duracion:"",contenido:""};
+}
+function rxAddMed(name,silent){
+ var f=rxDrug(name);if(!f)return false;
+ for(var i=0;i<rxMeds.length;i++)if(rxMeds[i].name===name){if(!silent)rxExplain("<b>"+esc(name)+"</b> ya está en tu receta de práctica. Revisa su tarjeta en el paso 3.");return false;}
+ rxMeds.push(rxNewMed(f));rxRenderMeds();rxValidate();return true;
+}
+function rxExplain(html){var e=rxEl("rxExplain");if(!html){e.className="feedback";e.innerHTML="";return;}e.innerHTML=html;e.className="feedback show";}
+function rxShowStep(n){
+ rxStep=Math.max(1,Math.min(5,n));
+ for(var i=1;i<=5;i++)rxEl("rxStep"+i).classList.toggle("on",i===rxStep);
+ Array.prototype.forEach.call(document.querySelectorAll("[data-rxstep]"),function(b){b.classList.toggle("on",parseInt(b.dataset.rxstep,10)===rxStep);});
+ rxEl("rxBar").style.width=(rxStep*20)+"%";
+ rxEl("rxPrev").disabled=rxStep===1;
+ rxEl("rxNext").textContent=rxStep===5?"Ver revisión ✓":"Siguiente →";
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-rxstep]"),function(b){b.addEventListener("click",function(){rxShowStep(parseInt(b.dataset.rxstep,10));});});
+rxEl("rxPrev").addEventListener("click",function(){rxShowStep(rxStep-1);});
+rxEl("rxNext").addEventListener("click",function(){if(rxStep<5)rxShowStep(rxStep+1);else rxEl("rxStep5").scrollIntoView({behavior:"smooth",block:"start"});});
+/* Buscador de fármacos */
+rxEl("rxSearch").addEventListener("input",function(){
+ var q=norm(this.value.trim()),box=rxEl("rxResults");
+ if(q.length<2){box.innerHTML="";return;}
+ var hits=FARMACOS.filter(function(f){return norm(f.n+" "+f.cl+" "+f.cat).indexOf(q)>=0;}).slice(0,12);
+ box.innerHTML=hits.length?hits.map(function(f){
+  var m=rxModeOf(f);
+  return '<button type="button" class="rxresult" data-rxadd="'+esc(f.n)+'"><span><b>'+esc(f.n)+'</b><span class="rc">'+esc(f.cl)+'</span></span><span class="who '+WHO[m][1]+'">'+WHO[m][0]+'</span></button>';
+ }).join(""):'<p class="small">Sin resultados. Prueba con la denominación genérica o la clase (AINE, IECA, antihistamínico…).</p>';
+});
+rxEl("rxResults").addEventListener("click",function(ev){
+ var b=ev.target.closest?ev.target.closest("[data-rxadd]"):null;if(!b)return;
+ if(rxAddMed(b.getAttribute("data-rxadd"))){rxEl("rxSearch").value="";rxEl("rxResults").innerHTML="";}
+});
+/* Tarjetas de medicamentos: paso 3 y paso 4 */
+function rxMedCard3(m,i){
+ var f=rxDrug(m.name),mode=rxModeOf(f);
+ return '<div class="rxmed"><h4>'+(i+1)+'. '+esc(m.name)+'</h4>'
+ +'<span class="who '+WHO[mode][1]+'">'+WHO[mode][0]+'</span>'
+ +'<p class="small" style="margin:6px 0"><b>Clase:</b> '+esc(f.cl)+' · <b>Grupo:</b> '+esc(rxGroupsOf(f))+'<br><b>Para qué se usa:</b> '+esc(f.u)+'</p>'
+ +'<details><summary>Dosis habitual de referencia de la ficha (verifica en CNIS/GPC)</summary><p>'+esc(f.d)+'</p><p class="small"><b>Clave(s) CNIS de la ficha:</b> '+esc(f.clave)+'</p></details>'
+ +'<div class="row"><div><label class="f">Modalidad con la que lo recetas tú</label>'
+ +'<select data-med="'+i+'" data-field="modalidad"><option value="I"'+(m.modalidad==="I"?" selected":"")+'>I · Inicial o autónoma (lo indico yo)</option><option value="C"'+(m.modalidad==="C"?" selected":"")+'>C · Colaborativa (con el médico)</option></select></div>'
+ +'<div><label class="f">Clave CNIS (una, la de la presentación)</label><input type="text" data-med="'+i+'" data-field="clave" value="'+esc(m.clave)+'" placeholder="Ej. 010.000.0104.00" autocomplete="off"></div></div>'
+ +'<div class="rxalert" id="rxMedAlert'+i+'"></div>'
+ +'<button type="button" class="btn ghost small" data-rxremove="'+i+'">Quitar este medicamento</button></div>';
+}
+function rxMedCard4(m,i){
+ var f=rxDrug(m.name);
+ function inp(field,label,ph,type){return '<div><label class="f">'+label+'</label><input type="'+(type||"text")+'" data-med="'+i+'" data-field="'+field+'" value="'+esc(m[field])+'" placeholder="'+ph+'" autocomplete="off"></div>';}
+ return '<div class="rxmed"><h4>'+(i+1)+'. '+esc(m.name)+' <span class="small">(modalidad '+esc(m.modalidad)+')</span></h4>'
+ +'<p class="small">Referencia de la ficha: '+esc(f.d)+'</p>'
+ +'<div class="row">'+inp("cantidad","Cantidad de presentaciones a surtir","Ej. 1 caja / 2 frascos")+inp("forma","Forma farmacéutica","Ej. tabletas, cápsulas, suspensión")+inp("via","Vía de administración","Ej. oral, subcutánea, tópica")+'</div>'
+ +'<div class="row">'+inp("conc","Concentración y contenido por caja/frasco","Ej. 500 mg, caja con 10 tabletas")+inp("dosis","Dosis por toma","Ej. 500 mg (1 tableta)")+'</div>'
+ +'<div class="row">'+inp("unidades","Unidades por toma (tabletas, mL, UI…)","Ej. 1","number")
+ +'<div><label class="f">Frecuencia</label><select data-med="'+i+'" data-field="frecTipo"><option value="h"'+(m.frecTipo==="h"?" selected":"")+'>Cada … horas</option><option value="dia"'+(m.frecTipo==="dia"?" selected":"")+'>… veces al día</option></select></div>'
+ +inp("frec","Número (horas o veces/día)","Ej. 8","number")+inp("duracion","Duración (días)","Ej. 3","number")+'</div>'
+ +'<div class="row">'+inp("contenido","Unidades que trae cada presentación","Ej. 10 tabletas por caja","number")+'</div>'
+ +'<div class="rxcalc" id="rxCalc'+i+'"></div></div>';
+}
+function rxRenderMeds(){
+ var empty='<div class="card">Todavía no agregas ningún medicamento. Búscalo arriba y tócalo para agregarlo, o carga un ejemplo.</div>';
+ rxEl("rxMeds3").innerHTML=rxMeds.length?rxMeds.map(rxMedCard3).join(""):empty;
+ rxEl("rxMeds4").innerHTML=rxMeds.length?rxMeds.map(rxMedCard4).join(""):empty;
+}
+function rxMedInput(ev){
+ var t=ev.target;
+ if(t.getAttribute&&t.getAttribute("data-rxremove")!==null&&ev.type==="click"){rxMeds.splice(parseInt(t.getAttribute("data-rxremove"),10),1);rxRenderMeds();rxValidate();return;}
+ var idx=t.getAttribute?t.getAttribute("data-med"):null;
+ if(idx===null||idx===undefined)return;
+ rxMeds[parseInt(idx,10)][t.getAttribute("data-field")]=t.value;
+ if(t.getAttribute("data-field")==="modalidad")rxRenderMeds();
+ rxValidate();
+}
+["rxMeds3","rxMeds4"].forEach(function(id){
+ rxEl(id).addEventListener("input",rxMedInput);
+ rxEl(id).addEventListener("change",rxMedInput);
+ rxEl(id).addEventListener("click",rxMedInput);
+});
+/* Cálculo de cantidad total */
+function rxCalc(m){
+ var u=parseFloat(m.unidades),fr=parseFloat(m.frec),d=parseFloat(m.duracion),cont=parseFloat(m.contenido);
+ if(!(u>0&&fr>0&&d>0))return null;
+ var tomasDia=m.frecTipo==="h"?24/fr:fr;
+ var total=u*tomasDia*d;
+ var out={tomasDia:tomasDia,total:total,cajas:cont>0?Math.ceil(total/cont):null,contenido:cont};
+ return out;
+}
+function rxNum(n){return Math.round(n*100)/100;}
+/* Alertas de alergia y embarazo */
+var RX_ALLERGY=[
+ {keys:["penicilina","penicilinas"],drugs:["dicloxacilina","amoxicilina","ampicilina","bencilpenicilina"]},
+ {keys:["aine","aines","ibuprofeno","aspirina","acido acetilsalicilico","diclofenaco","naproxeno"],drugs:["ibuprofeno","diclofenaco","naproxeno","ketoprofeno","meloxicam","piroxicam","sulindaco","acido acetilsalicilico"]},
+ {keys:["sulfa","sulfonamida","sulfametoxazol"],drugs:["trimetoprima-sulfametoxazol"]},
+ {keys:["cefalosporina"],drugs:["dicloxacilina","amoxicilina","ampicilina"]}
+];
+function rxAllergyHit(m){
+ var a=norm(rxVal("rxAlergias"));
+ if(!a||/ninguna|sin alerg|niega/.test(a))return null;
+ var n=norm(m.name);
+ if(a.indexOf(n.split(" ")[0])>=0&&n.split(" ")[0].length>4)return "la alergia anotada menciona este fármaco";
+ for(var i=0;i<RX_ALLERGY.length;i++){
+  var g=RX_ALLERGY[i],hitKey=g.keys.some(function(k){return a.indexOf(k)>=0;});
+  var hitDrug=g.drugs.some(function(d){return n.indexOf(d)>=0;});
+  if(hitKey&&hitDrug)return "la alergia anotada («"+rxVal("rxAlergias")+"») choca con este grupo de fármacos";
+ }
+ return null;
+}
+/* Validación en vivo */
+function rxValidate(){
+ var items=[],hard=0,warn=0;
+ function ok(t){items.push(["ok",t]);}
+ function bad(t,isHard){items.push(["bad",t]);if(isHard)hard++;else warn++;}
+ function wrn(t){items.push(["warn",t]);warn++;}
+ var rol=rxVal("rxRol");
+ rxEl("rxRolNote").innerHTML=rol==="pasante"
+  ?"<b>Regla de pasante:</b> solo modalidades <b>I y C</b>, en tu establecimiento de servicio social, <b>cuando no haya</b> médico, homeópata, dentista o licenciado en Enfermería que pueda valorar y prescribir, <b>y para dar continuidad</b> a un tratamiento ya indicado. Nunca ERA/EPA."
+  :(rol==="era"
+   ?"<b>ERA/EPA:</b> puedes indicar de forma autónoma también los fármacos marcados «C, ERA/EPA». Los marcados solo C siguen necesitando diagnóstico/plan médico previo."
+   :"<b>Licenciado general:</b> autónomo en fármacos <b>I</b>; los <b>C</b> y los <b>C, ERA/EPA</b> van colaborativos, con diagnóstico/plan médico previo.");
+ rxEl("rxCedLabel").textContent=rol==="pasante"?"Autorización provisional de pasante":"Cédula profesional";
+ rxEl("rxPasanteBox").style.display=rol==="pasante"?"flex":"none";
+ /* Quién prescribe */
+ if(rxVal("rxPresc").split(/\s+/).filter(Boolean).length>=2)ok("Nombre completo de quien prescribe.");else bad("Falta el nombre completo de quien prescribe.");
+ if(rxVal("rxCed").length>=4)ok(rol==="pasante"?"Autorización provisional de pasante anotada.":"Cédula profesional anotada.");else bad("Falta "+(rol==="pasante"?"la autorización provisional de pasante.":"la cédula profesional."));
+ if(rxVal("rxInst"))ok("Profesión e institución de estudios.");else bad("Falta profesión e institución donde cursaste la licenciatura.");
+ if(rxVal("rxDom").length>=10)ok("Domicilio completo del establecimiento.");else bad("Falta el domicilio completo del establecimiento.");
+ if(rxVal("rxFirma"))ok("Firma anotada (en la real: autógrafa o electrónica validable).");else bad("Falta la firma.");
+ /* Paciente */
+ if(rxVal("rxPac").split(/\s+/).filter(Boolean).length>=2)ok("Nombre completo del paciente.");else bad("Falta el nombre completo del paciente.");
+ var edadCalc=rxAgeFrom(rxVal("rxNac"));
+ if(rxVal("rxNac")&&edadCalc!==null)ok("Fecha de nacimiento y edad ("+edadCalc+" años).");
+ else if(parseFloat(rxVal("rxEdad"))>=0&&rxVal("rxEdad")!=="")wrn("Edad anotada, pero falta la fecha de nacimiento que pide el Acuerdo.");
+ else bad("Faltan fecha de nacimiento y edad del paciente.");
+ var peso=parseFloat(rxVal("rxPeso"));
+ if(peso>0&&peso<=350)ok("Peso del paciente ("+peso+" kg).");else bad("Falta el peso del paciente en kg (o no es plausible).");
+ if(rxVal("rxAlergias"))ok("Alergias valoradas: «"+rxVal("rxAlergias")+"».");else wrn("Pregunta y anota alergias antes de prescribir (práctica).");
+ var emb=rxVal("rxEmb");
+ if(emb==="nosabe")wrn("Embarazo/lactancia sin preguntar: pregúntalo antes de prescribir.");
+ else if(!emb)wrn("Anota embarazo/lactancia para la valoración (práctica).");
+ /* Fármacos y modalidad */
+ var anyC=false;
+ if(!rxMeds.length)bad("Falta agregar al menos un medicamento de la lista del Acuerdo.");
+ rxMeds.forEach(function(m,i){
+  var f=rxDrug(m.name),mode=rxModeOf(f),alertEl=rxEl("rxMedAlert"+i),alertHtml="",alertCls="";
+  if(m.modalidad==="C")anyC=true;
+  if(mode==="C"&&m.modalidad==="I"){
+   bad(m.name+": es modalidad C («solo con el médico») y elegiste I. No procede así.",true);
+   alertHtml="<b>⛔ No procede en I.</b> "+esc(m.name)+" está marcado <b>C</b> en el Acuerdo: requiere diagnóstico y/o prescripción médica previa y un plan acordado con medicina. Cambia a modalidad C (y anota quién autorizó) o refiere.";alertCls="bad";
+  }else if(mode==="E"&&m.modalidad==="I"&&rol!=="era"){
+   bad(m.name+": autónomo solo ERA/EPA; con tu rol va en C.",true);
+   alertHtml="<b>⛔ Autónoma solo si eres ERA/EPA.</b> "+esc(m.name)+" está marcado <b>C, ERA/EPA</b>: como "+(rol==="pasante"?"pasante":"licenciado general")+" solo puedes indicarlo en colaborativa, con diagnóstico/plan médico previo. Cambia a C o refiere.";alertCls="bad";
+  }else if(mode==="E"&&m.modalidad==="I"&&rol==="era"){
+   ok(m.name+": modalidad I válida para ERA/EPA.");
+   alertHtml="<b>✓ Válida para tu rol.</b> "+esc(m.name)+" es C, ERA/EPA y tú eres ERA/EPA: puedes indicarlo de forma autónoma.";alertCls="ok";
+  }else if(mode==="I"&&m.modalidad==="C"){
+   ok(m.name+": es I («lo puedes indicar tú»); en C también procede si hay plan médico, anota quién autorizó.");
+   alertHtml="<b>Nota:</b> "+esc(m.name)+" es <b>I</b>, o sea que podrías indicarlo tú en autónoma. En colaborativa también procede si ya hay plan médico; solo no olvides anotar quién autorizó.";alertCls="warn";
+  }else{
+   ok(m.name+": modalidad "+m.modalidad+" correcta para tu rol ("+WHO[mode][0]+").");
+   alertHtml="<b>✓ Modalidad correcta.</b> "+esc(WHO[mode][2]);alertCls="ok";
+  }
+  if(alertEl){alertEl.innerHTML=alertHtml;alertEl.className="rxalert show "+alertCls;}
+  if(m.clave)ok(m.name+": clave CNIS anotada ("+m.clave+").");
+  else bad(m.name+": falta la clave CNIS de la presentación"+(/^sin cédula/i.test(f.clave)?" (la ficha no localizó cédula en el CNIS 2025: verifícala antes de indicar).":"."));
+  var ah=rxAllergyHit(m);
+  if(ah)bad(m.name+": NO procede así, "+ah+". No lo indiques; valora alternativa según GPC o refiere.",true);
+  if(emb==="embarazo"||emb==="lactancia"||emb==="ambos")
+   wrn(m.name+": verifica embarazo/lactancia en la ficha antes de indicar. Ficha: "+f.e);
+  /* Indicación */
+  var faltan=[];
+  if(!m.cantidad)faltan.push("cantidad de presentaciones a surtir");
+  if(!m.forma)faltan.push("forma farmacéutica");
+  if(!m.via)faltan.push("vía");
+  if(!m.conc)faltan.push("concentración y contenido");
+  if(!m.dosis)faltan.push("dosis");
+  if(!(parseFloat(m.unidades)>0))faltan.push("unidades por toma");
+  if(!(parseFloat(m.frec)>0))faltan.push("frecuencia");
+  if(!(parseFloat(m.duracion)>0))faltan.push("duración");
+  if(faltan.length)bad(m.name+": falta "+faltan.join(", ")+".");
+  else ok(m.name+": indicación completa (cantidad, forma, vía, concentración, dosis, frecuencia y duración).");
+  var c=rxCalc(m),calcEl=rxEl("rxCalc"+i);
+  if(calcEl){
+   if(c){
+    var txt="<b>Cálculo de cantidad total:</b> "+m.unidades+" unidad(es) por toma × "+rxNum(c.tomasDia)+" tomas/día × "+m.duracion+" días = <b>"+rxNum(c.total)+" unidades</b> en todo el tratamiento.";
+    if(c.cajas!==null)txt+="<br>Cada presentación trae "+c.contenido+" unidades → necesitas <b>"+c.cajas+" presentación(es)</b> ("+rxNum(c.cajas*c.contenido)+" unidades; sobran "+rxNum(c.cajas*c.contenido-c.total)+"). Verifica que «cantidad a surtir» diga eso.";
+    else txt+="<br>Anota cuántas unidades trae cada presentación y te calculo cuántas cajas/frascos surtir.";
+    if(m.frecTipo==="h"&&24%parseFloat(m.frec)!==0)txt+="<br>⚠ Cada "+m.frec+" h no divide parejo el día ("+rxNum(c.tomasDia)+" tomas/día): revisa si ese horario es el que quieres.";
+    calcEl.innerHTML=txt;
+    var cantNum=parseFloat(m.cantidad);
+    if(c.cajas!==null&&cantNum>0&&cantNum<c.cajas)wrn(m.name+": mandas surtir "+cantNum+" presentación(es) pero el cálculo pide "+c.cajas+": no alcanza para todo el tratamiento.");
+   }else calcEl.innerHTML="<b>Cálculo de cantidad total:</b> completa unidades por toma, frecuencia y duración y aquí verás la cuenta paso a paso.";
+  }
+ });
+ if(anyC){
+  if(rxVal("rxColabNom")&&rxVal("rxColabCed")&&rxVal("rxColabFecha"))ok("Modalidad C: nombre, cédula y fecha de quien prescribió/autorizó inicialmente.");
+  else bad("Modalidad C: faltan nombre, cédula y/o fecha del profesional que prescribió/autorizó inicialmente.");
+ }
+ rxEl("rxColabBox").style.display=anyC?"block":"none";
+ if(rol==="pasante"){
+  if(rxEl("rxPasanteOk").checked)ok("Condiciones de pasante confirmadas (sin otro profesional disponible + continuidad).");
+  else bad("Pasante: confirma las condiciones del numeral DÉCIMO o no procede que prescribas tú.",true);
+ }
+ /* Fechas */
+ if(rxVal("rxEmision")&&rxVal("rxVigencia")){
+  if(rxVal("rxVigencia")>=rxVal("rxEmision"))ok("Fecha de emisión y vigencia ("+rxFmtDate(rxVal("rxEmision"))+" → "+rxFmtDate(rxVal("rxVigencia"))+").");
+  else bad("La vigencia es anterior a la emisión: receta vencida antes de nacer. Corrige las fechas.",true);
+ }else bad("Faltan fecha de emisión y/o vigencia.");
+ ok("Denominación genérica y modalidad anotadas; sin tachaduras (aquí todo se corrige antes de imprimir).");
+ /* Semáforo y lista */
+ var sem,cls;
+ if(rxReto){cls="warn";sem="🎯 Reto en curso<small>La lista de cotejo está oculta. Encuentra los errores recorriendo los pasos y marca tu respuesta arriba.</small>";}
+ else if(hard>0){cls="bad";sem="⛔ No procede así<small>Hay "+hard+" problema(s) de fondo: modalidad, rol, alergia o fechas. Corrige eso antes de pensar en entregar la receta.</small>";}
+ else if(warn>0){cls="warn";sem="⚠ Faltan datos o hay que revisar<small>Quedan "+warn+" punto(s) por completar o verificar en la lista de cotejo.</small>";}
+ else{cls="ok";sem="✓ Lista para imprimir (práctica)<small>Completa según el numeral DÉCIMO PRIMERO y con modalidad válida para tu rol. En la vida real: formato institucional, registro en expediente y educación al paciente.</small>";}
+ var semHtml='<div class="semaforo '+cls+'">'+sem+'</div>';
+ rxEl("rxSemaforo").innerHTML=semHtml;rxEl("rxSemaforo5").innerHTML=semHtml;
+ var listHtml=rxReto
+  ?'<p class="small">Oculta durante el reto 🎯. Cuando revises tu respuesta, aquí verás la lista completa.</p>'
+  :'<ul class="rxcheck">'+items.map(function(it){
+     var icon=it[0]==="ok"?"✓":(it[0]==="bad"?"✕":"!");
+     return '<li><span class="st '+it[0]+'">'+icon+'</span><span>'+esc(it[1])+'</span></li>';
+    }).join("")+'</ul>';
+ rxEl("rxCheck").innerHTML=listHtml;rxEl("rxCheck5").innerHTML=listHtml;
+ rxPreview(anyC);
+}
+/* Vista previa como documento */
+function rxPreview(anyC){
+ var rol=rxVal("rxRol");
+ var rolTxt=rol==="pasante"?"Pasante en servicio social":(rol==="era"?"Enfermería de Rol Ampliado / Práctica Avanzada (ERA/EPA)":"Licenciado(a) en Enfermería");
+ var edad=rxAgeFrom(rxVal("rxNac"));
+ var edadTxt=edad!==null?edad+" años":(rxVal("rxEdad")?rxVal("rxEdad")+" años":"—");
+ var medsHtml=rxMeds.length?rxMeds.map(function(m,i){
+  var f=rxDrug(m.name),c=rxCalc(m);
+  var frecTxt=m.frec?(m.frecTipo==="h"?"cada "+m.frec+" horas":m.frec+" veces al día"):"—";
+  return '<div class="rxp-med"><p style="margin:0"><b>'+(i+1)+'. '+esc(m.name)+'</b> — '+(m.forma?esc(m.forma):"forma —")+', '+(m.conc?esc(m.conc):"concentración/contenido —")+'<br>'
+  +'Clave CNIS: '+(m.clave?esc(m.clave):"—")+' · Modalidad: <b>'+esc(m.modalidad)+'</b> ('+(m.modalidad==="I"?"inicial o autónoma":"colaborativa")+') · Grupo: '+esc(rxGroupsOf(f))+'<br>'
+  +'Surtir: '+(m.cantidad?esc(m.cantidad):"—")+'<br>'
+  +'Indicación: '+(m.dosis?esc(m.dosis):"—")+' vía '+(m.via?esc(m.via.toLowerCase()):"—")+', '+frecTxt+', por '+(m.duracion?esc(m.duracion)+" días":"—")+'.'
+  +(c?'<br><span style="color:#5f5f66">Cantidad total calculada: '+rxNum(c.total)+' unidades'+(c.cajas!==null?" ("+c.cajas+" presentación(es))":"")+'.</span>':"")
+  +'</p></div>';
+ }).join(""):'<p>Sin medicamentos todavía. Agrega uno en el paso 3.</p>';
+ rxEl("rxPreview").innerHTML=
+  '<div class="rxp-banner">SIMULADOR DE PRÁCTICA · NO ES UNA RECETA VÁLIDA · DATOS INVENTADOS</div>'
+  +'<div class="rxp-head"><h3>'+esc(rxVal("rxDom")||"Establecimiento de atención primaria")+'</h3>'
+  +'<p style="margin:2px 0"><b>'+esc(rxVal("rxPresc")||"Nombre de quien prescribe")+'</b> · '+rolTxt+'<br>'
+  +esc(rxVal("rxInst")||"Profesión e institución de estudios")+'<br>'
+  +(rol==="pasante"?"Autorización provisional: ":"Cédula profesional: ")+esc(rxVal("rxCed")||"—")+'</p></div>'
+  +'<h4>Paciente</h4><p style="margin:0"><b>'+esc(rxVal("rxPac")||"Nombre del paciente")+'</b><br>'
+  +'Fecha de nacimiento: '+rxFmtDate(rxVal("rxNac"))+' · Edad: '+edadTxt+' · Peso: '+(rxVal("rxPeso")?esc(rxVal("rxPeso"))+" kg":"—")+'</p>'
+  +'<h4>Prescripción</h4>'
+  +'<p style="margin:0">Fecha de emisión: '+rxFmtDate(rxVal("rxEmision"))+' · Vigencia: '+rxFmtDate(rxVal("rxVigencia"))+'</p>'
+  +(anyC?'<p style="margin:4px 0">Modalidad colaborativa: prescribió/autorizó inicialmente <b>'+esc(rxVal("rxColabNom")||"—")+'</b>, cédula '+esc(rxVal("rxColabCed")||"—")+', fecha '+rxFmtDate(rxVal("rxColabFecha"))+'.</p>':"")
+  +medsHtml
+  +(rxVal("rxNoFarm")?'<h4>Indicaciones no farmacológicas</h4><p style="margin:0">'+esc(rxVal("rxNoFarm")).replace(/\n/g,"<br>")+'</p>':"")
+  +'<div class="rxp-sign"><div class="rxp-line"><b>'+esc(rxVal("rxFirma")||rxVal("rxPresc")||"Firma")+'</b><br><span style="color:#5f5f66">Firma de quien prescribe</span></div></div>'
+  +'<p class="rxp-foot">Receta de práctica generada en el simulador de la guía. No tiene validez para surtir medicamentos. La receta real se emite en el formato institucional, sin tachaduras ni enmendaduras, con denominación genérica, clave CNIS y modalidad, según el Acuerdo del DOF del 21 de octubre de 2025.</p>';
+}
+/* Escuchar cambios de todo el formulario */
+["rxRol","rxPresc","rxCed","rxInst","rxDom","rxFirma","rxPac","rxNac","rxEdad","rxPeso","rxAlergias","rxEmb","rxColabNom","rxColabCed","rxColabFecha","rxPasanteOk","rxEmision","rxVigencia","rxNoFarm"].forEach(function(id){
+ rxEl(id).addEventListener("input",function(){
+  if(id==="rxNac"){var a=rxAgeFrom(this.value);if(a!==null)rxSet("rxEdad",a);}
+  rxValidate();
+ });
+ rxEl(id).addEventListener("change",rxValidate);
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-rxchip]"),function(b){
+ b.addEventListener("click",function(){
+  var t=rxEl("rxNoFarm");t.value+=(t.value&&!/\n$/.test(t.value)?"\n":"")+b.getAttribute("data-rxchip");t.focus();rxValidate();
+ });
+});
+rxEl("rxPrint").addEventListener("click",function(){
+ var doc="<!doctype html><html lang=\"es\"><head><meta charset=\"utf-8\"><title>Receta de práctica (simulador)</title><style>body{font-family:-apple-system,Helvetica,Arial,sans-serif;color:#1d1d1f;margin:36px}.rxp-banner{background:#b25000;color:#fff;font-weight:800;text-align:center;border-radius:8px;padding:8px 10px;margin-bottom:18px}h3{margin:0 0 2px;font-size:22px}h4{margin:18px 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:#5f5f66}p{font-size:15px;line-height:1.6}.rxp-head{border-bottom:2px solid #1d1d1f;padding-bottom:12px}.rxp-med{border-top:1px solid #d2d2d7;padding:10px 0}.rxp-sign{margin-top:34px}.rxp-line{border-top:1px solid #1d1d1f;width:320px;margin-top:36px;padding-top:6px}.rxp-foot{border-top:1px solid #d2d2d7;margin-top:20px;padding-top:10px;font-size:13px;color:#5f5f66}</style></head><body>"+rxEl("rxPreview").innerHTML+"</body></html>";
+ var blob=new Blob([doc],{type:"text/html;charset=utf-8"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="receta-de-practica.html";
+ document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+});
+/* Ejemplos precargados (datos ficticios) */
+function rxBase(rol){
+ rxSet("rxRol",rol);
+ rxSet("rxPresc","Lic. Enf. Ejemplo de Práctica");
+ rxSet("rxCed","0000000 (ficticia)");
+ rxSet("rxInst","Licenciatura en Enfermería, Universidad Autónoma de Aguascalientes");
+ rxSet("rxDom","Centro de Salud de Práctica, Av. Ejemplo 123, Col. Centro, Aguascalientes, Ags.");
+ rxSet("rxFirma","Ejemplo de Práctica");
+ rxSet("rxEmision",rxToday(0));rxSet("rxVigencia",rxToday(30));
+ rxEl("rxPasanteOk").checked=false;
+}
+function rxLoadMed(name,fields){
+ var f=rxDrug(name),m=rxNewMed(f);
+ Object.keys(fields).forEach(function(k){m[k]=fields[k];});
+ rxMeds.push(m);
+}
+function rxFinishExample(step){rxRenderMeds();rxValidate();rxShowStep(step||1);}
+function rxExitReto(){rxReto=false;rxEl("rxRetoBox").style.display="none";}
+rxEl("rxEx1").addEventListener("click",function(){
+ rxExitReto();rxMeds=[];rxBase("lic");
+ rxSet("rxPac","Paciente de Práctica Uno");rxSet("rxNac","1992-05-03");rxSet("rxEdad",rxAgeFrom("1992-05-03"));rxSet("rxPeso","68");
+ rxSet("rxAlergias","Ninguna conocida");rxSet("rxEmb","no");
+ rxSet("rxColabNom","");rxSet("rxColabCed","");rxSet("rxColabFecha","");
+ rxLoadMed("Paracetamol",{modalidad:"I",cantidad:"1 caja",forma:"Tabletas",via:"Oral",conc:"500 mg, caja con 10 tabletas",dosis:"500 mg (1 tableta)",unidades:"1",frecTipo:"h",frec:"8",duracion:"3",contenido:"10"});
+ rxSet("rxNoFarm","Reposo e hidratación. Regresar de inmediato si la fiebre dura más de 3 días, hay dificultad para respirar, dolor intenso o sarpullido.\nCita de control: en 3 días si no mejora.");
+ rxExplain("<b>Ejemplo 1 · Autónoma correcta.</b> Paracetamol es modalidad <b>I</b> («lo puedes indicar tú»): tras valorar causa del dolor/fiebre, alergias y peso, la licenciada lo indica sin autorización médica. La cuenta: 1 tableta cada 8 h = 3 al día × 3 días = <b>9 tabletas</b>, y se surte 1 caja de 10: alcanza y sobra 1. Recorre los pasos, mira la lista en verde y la vista previa en el paso 5. Prueba cambiar la modalidad a C para ver qué pide el simulador.");
+ rxFinishExample(1);
+});
+rxEl("rxEx2").addEventListener("click",function(){
+ rxExitReto();rxMeds=[];rxBase("lic");
+ rxSet("rxPac","Paciente de Práctica Dos");rxSet("rxNac","1978-11-20");rxSet("rxEdad",rxAgeFrom("1978-11-20"));rxSet("rxPeso","82");
+ rxSet("rxAlergias","Ninguna conocida");rxSet("rxEmb","noaplica");
+ rxSet("rxColabNom","Dr. Médico de Ejemplo");rxSet("rxColabCed","1111111 (ficticia)");rxSet("rxColabFecha",rxToday(-7));
+ rxLoadMed("Insulina humana",{modalidad:"C",cantidad:"1 frasco",forma:"Suspensión inyectable (NPH)",via:"Subcutánea",conc:"100 UI/mL, frasco con 10 mL",dosis:"14 UI antes del desayuno, según plan médico",unidades:"14",frecTipo:"dia",frec:"1",duracion:"30",contenido:"1000"});
+ rxSet("rxNoFarm","Alimentación: plan acordado en consulta, horarios regulares.\nActividad física: caminar 30 minutos al día si no hay contraindicación.\nAutocuidado: rotar sitios de aplicación, registrar glucosa y reconocer síntomas de hipoglucemia.\nCita de control: en 30 días con registro de glucosa.");
+ rxExplain("<b>Ejemplo 2 · Colaborativa con plan médico.</b> La insulina humana es modalidad <b>C</b> («solo con el médico»): ya existe diagnóstico y plan del médico, enfermería da continuidad, educa y vigila. Por eso la receta anota <b>nombre, cédula y fecha</b> de quien autorizó inicialmente. La cuenta: 14 UI al día × 30 días = <b>420 UI</b>; el frasco trae 1,000 UI, así que 1 frasco alcanza. La dosis es de práctica: la real sale del plan médico y la glucosa de esa persona. Prueba cambiar la modalidad a I y mira el error que marca.");
+ rxFinishExample(1);
+});
+function rxLoadErrores(){
+ rxMeds=[];rxBase("lic");
+ rxSet("rxPac","Paciente de Práctica Tres");rxSet("rxNac","1995-02-14");rxSet("rxEdad",rxAgeFrom("1995-02-14"));rxSet("rxPeso","");
+ rxSet("rxAlergias","Penicilina (ronchas)");rxSet("rxEmb","no");
+ rxSet("rxFirma","");
+ rxSet("rxColabNom","");rxSet("rxColabCed","");rxSet("rxColabFecha","");
+ rxSet("rxVigencia",rxToday(-1));
+ rxLoadMed("Dicloxacilina",{modalidad:"I",clave:"",cantidad:"1 caja",forma:"Cápsulas",via:"Oral",conc:"500 mg, caja con 12 cápsulas",dosis:"500 mg (1 cápsula)",unidades:"1",frecTipo:"h",frec:"6",duracion:"7",contenido:"12"});
+ rxSet("rxNoFarm","");
+ rxRenderMeds();rxValidate();rxShowStep(1);
+}
+rxEl("rxEx3").addEventListener("click",function(){
+ rxExitReto();rxLoadErrores();
+ rxExplain("<b>Ejemplo 3 · Receta con errores, para corregirla.</b> Esta receta <b>no procede así</b> por varias razones: <b>1)</b> dicloxacilina es <b>C, ERA/EPA</b> y se eligió I siendo licenciado general (autónoma solo ERA/EPA); <b>2)</b> la paciente tiene <b>alergia a penicilina</b> y la dicloxacilina es una penicilina: no se indica, se valora alternativa según GPC o se refiere; <b>3)</b> falta la <b>clave CNIS</b>; <b>4)</b> falta el <b>peso</b>; <b>5)</b> falta la <b>firma</b>; <b>6)</b> la <b>vigencia</b> venció ayer; <b>7)</b> la cantidad no alcanza: 1 cápsula cada 6 h × 7 días = <b>28 cápsulas</b> y se surte 1 caja de 12 (harían falta 3). Corrígela paso a paso y mira cómo la lista de cotejo va cambiando; ojo: aunque corrijas la modalidad, la alergia sigue impidiendo este fármaco.");
+});
+/* Modo reto */
+var RX_RETO=[
+ {t:"La modalidad I no procede: dicloxacilina es C, ERA/EPA y quien prescribe es licenciado general.",ok:true},
+ {t:"Hay alergia a penicilina anotada y la dicloxacilina es una penicilina: no se debe indicar.",ok:true},
+ {t:"Falta la clave CNIS del medicamento.",ok:true},
+ {t:"Falta el peso de la paciente.",ok:true},
+ {t:"Falta la firma de quien prescribe.",ok:true},
+ {t:"La vigencia de la receta ya venció (es anterior a la emisión).",ok:true},
+ {t:"La cantidad a surtir no alcanza: se necesitan 28 cápsulas y se surte 1 caja de 12.",ok:true},
+ {t:"Falta el nombre completo de la paciente.",ok:false},
+ {t:"La denominación genérica está mal escrita y debería ir el nombre comercial.",ok:false},
+ {t:"Falta el domicilio del establecimiento.",ok:false}
+];
+rxEl("rxReto").addEventListener("click",function(){
+ rxReto=true;rxExplain("");rxLoadErrores();
+ rxEl("rxRetoBox").style.display="block";
+ rxEl("rxRetoOut").className="feedback";rxEl("rxRetoOut").innerHTML="";
+ rxEl("rxRetoOpts").innerHTML=RX_RETO.map(function(o,i){
+  return '<label class="check"><input type="checkbox" data-reto="'+i+'"><span>'+esc(o.t)+'</span></label>';
+ }).join("");
+ rxValidate();
+ rxEl("rxRetoBox").scrollIntoView({behavior:"smooth",block:"start"});
+});
+rxEl("rxRetoCheck").addEventListener("click",function(){
+ var aciertos=0,total=0,falsos=[];
+ RX_RETO.forEach(function(o,i){
+  var c=document.querySelector('[data-reto="'+i+'"]');
+  if(o.ok){total++;if(c&&c.checked)aciertos++;}
+  else if(c&&c.checked)falsos.push(o.t);
+ });
+ var faltaron=RX_RETO.filter(function(o,i){var c=document.querySelector('[data-reto="'+i+'"]');return o.ok&&!(c&&c.checked);}).map(function(o){return o.t;});
+ rxReto=false;rxValidate();
+ var out="<b>Encontraste "+aciertos+" de "+total+" errores.</b>";
+ if(faltaron.length)out+="<br><b>Te faltaron:</b><br>• "+faltaron.map(esc).join("<br>• ");
+ if(falsos.length)out+="<br><b>Marcaste de más (eso sí estaba bien):</b> el nombre de la paciente y el domicilio sí están completos, y la receta siempre lleva <b>denominación genérica</b>, nunca nombre comercial como sustituto.";
+ if(!faltaron.length&&!falsos.length)out+="<br>🎯 Perfecto: ojo clínico y ojo legal. Ahora corrige la receta en los pasos y mira la lista de cotejo, que ya quedó visible.";
+ else out+="<br>La lista de cotejo ya quedó visible a un lado: compárala con tu respuesta y luego corrige la receta paso a paso.";
+ var e=rxEl("rxRetoOut");e.innerHTML=out;e.className="feedback show";
+});
+rxEl("rxRetoExit").addEventListener("click",function(){rxExitReto();rxValidate();});
+rxEl("rxClear").addEventListener("click",function(){
+ rxExitReto();rxMeds=[];
+ ["rxPresc","rxCed","rxInst","rxDom","rxFirma","rxPac","rxNac","rxEdad","rxPeso","rxAlergias","rxColabNom","rxColabCed","rxColabFecha","rxNoFarm","rxSearch"].forEach(function(id){rxSet(id,"");});
+ rxSet("rxRol","lic");rxSet("rxEmb","");rxEl("rxPasanteOk").checked=false;
+ rxSet("rxEmision",rxToday(0));rxSet("rxVigencia","");
+ rxEl("rxResults").innerHTML="";
+ rxExplain("Receta en blanco. Empieza en el paso 1 con tu rol y tus datos de práctica, o busca un fármaco en el paso 3. También puedes abrir cualquier ficha en <b>Fármacos</b> y tocar «Practicar receta con este fármaco».");
+ rxRenderMeds();rxValidate();rxShowStep(1);
+});
+/* Botón en cada ficha de Fármacos */
+document.querySelector("#farList").addEventListener("click",function(ev){
+ var b=ev.target.closest?ev.target.closest("[data-rxpractice]"):null;if(!b)return;
+ var name=b.getAttribute("data-rxpractice");
+ rxExitReto();
+ var added=rxAddMed(name,true);
+ go("receta");rxShowStep(3);
+ var f=rxDrug(name),mode=rxModeOf(f);
+ rxExplain("<b>"+esc(name)+"</b> quedó "+(added?"agregado":"ya estaba")+" en tu receta de práctica (paso 3). Es <b>"+esc(WHO[mode][0])+"</b>. Completa quién prescribe (paso 1), paciente (paso 2) y la indicación (paso 4); la lista de cotejo te va guiando.");
+ rxValidate();
+});
+/* Estado inicial */
+rxSet("rxEmision",rxToday(0));
+rxRenderMeds();rxValidate();rxShowStep(1);
 </script>
 </body>
 </html>
