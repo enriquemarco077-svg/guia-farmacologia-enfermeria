@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("guia-farma:theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="icon" href="data:,">
+<title>Guía de estudio de farmacología en enfermería</title>
+<style>
+:root{--bg:#e8ecf3;--win:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mut:#5f5f66;--line:rgba(0,0,0,.11);--acc:#0071e3;--acc2:#0a7d62;--ok:#248a3d;--bad:#d70015;--warn:#b25000;--side:rgba(246,246,248,.9);--chip:#e9e9ee;--shadow:0 24px 70px rgba(20,30,60,.25)}
+[data-theme=dark]{--bg:#101014;--win:#1c1c1e;--card:#2c2c2e;--ink:#f5f5f7;--mut:#b8b8be;--line:rgba(255,255,255,.15);--acc:#0a84ff;--acc2:#30d0a5;--ok:#30d158;--bad:#ff6961;--warn:#ffb340;--side:rgba(38,38,42,.92);--chip:#3a3a3c;--shadow:0 24px 70px rgba(0,0,0,.6)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101014;--win:#1c1c1e;--card:#2c2c2e;--ink:#f5f5f7;--mut:#b8b8be;--line:rgba(255,255,255,.15);--acc:#0a84ff;--acc2:#30d0a5;--ok:#30d158;--bad:#ff6961;--warn:#ffb340;--side:rgba(38,38,42,.92);--chip:#3a3a3c;--shadow:0 24px 70px rgba(0,0,0,.6)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}body{overflow-x:clip;margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;background:radial-gradient(900px 500px at 15% -5%,rgba(10,125,98,.32),transparent 60%),radial-gradient(800px 500px at 95% 0%,rgba(0,113,227,.28),transparent 60%),var(--bg);color:var(--ink);padding:14px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+p,li,td,th,h2,h3,h4,summary,.card,.note,.feedback{overflow-wrap:break-word}a{overflow-wrap:anywhere;color:var(--acc)}
+button,input,select,textarea{font:inherit;color:var(--ink)}button{cursor:pointer;min-height:40px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
+.win{max-width:1320px;margin:0 auto;background:var(--win);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--line)}
+.toolbar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--side);backdrop-filter:blur(18px);position:sticky;top:0;z-index:30;flex-wrap:wrap}
+.lights{display:flex;gap:8px}.lights i{width:12px;height:12px;border-radius:50%;display:block}.lights i:nth-child(1){background:#ff5f57}.lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
+.toolbar h1{font-size:15.5px;margin:0;font-weight:650;flex:1 1 180px;min-width:0;line-height:1.25}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:9px 15px;font-weight:600;min-height:40px}
+.btn.ghost{background:var(--chip);color:var(--ink)}.btn.small{padding:7px 12px;font-size:14px}
+#progress{height:4px}#progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .3s}
+.layout{display:grid;grid-template-columns:276px minmax(0,1fr);min-height:78vh}
+aside{background:var(--side);backdrop-filter:blur(18px);border-right:1px solid var(--line);padding:14px 12px}
+aside h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:16px 8px 6px}
+.navbtn{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:9px 10px;border-radius:10px;font-size:14.5px;min-height:40px}
+.navbtn:hover{background:var(--chip)}.navbtn.on{background:var(--acc);color:#fff}
+.navbtn .ic{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700;flex:none;background:var(--acc2)}
+main{padding:26px clamp(15px,4vw,46px) calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:930px;width:100%;min-width:0;margin:0 auto}
+section.page{display:none}section.page.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero .k{color:var(--acc2);font-weight:700;font-size:14px}
+.hero h2,.page>h2{font-size:clamp(27px,4.5vw,40px);letter-spacing:-.02em;margin:6px 0 10px;line-height:1.1}
+.lead{font-size:17.5px;color:var(--mut);line-height:1.55}
+h3{font-size:20.5px;margin:30px 0 8px;letter-spacing:-.01em}h4{font-size:16.5px;margin:20px 0 6px}
+p,li{line-height:1.65;font-size:16px}p{margin:8px 0}ul,ol{padding-left:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:12px;margin:14px 0}
+.grid .card{margin:0}.grid .card b{display:block;margin-bottom:5px}
+.note{border-left:4px solid var(--acc);background:var(--card);border-radius:0 14px 14px 0;padding:13px 16px;margin:16px 0}
+.note.warn{border-color:var(--warn)}.note.ok{border-color:var(--ok)}
+.tblwrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;margin:14px 0;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+th{background:var(--chip);font-weight:650}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.flow span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:14px;font-weight:600}
+.flow em{color:var(--acc2);font-style:normal;font-weight:800}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:650;margin:2px 3px 2px 0}
+.chip.i{background:rgba(36,138,61,.16);color:var(--ok)}.chip.c{background:rgba(0,113,227,.15);color:var(--acc)}.chip.e{background:rgba(178,80,0,.16);color:var(--warn)}.chip.no{background:rgba(215,0,21,.13);color:var(--bad)}
+label.f{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
+input[type=text],input[type=number],input[type=search],select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);min-height:42px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}.row>*{flex:1 1 160px;min-width:0}.row .btn{flex:0 1 auto}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;line-height:1.45}
+.opt:hover{border-color:var(--acc)}.opt.good{border-color:var(--ok);background:rgba(36,138,61,.1)}.opt.bad{border-color:var(--bad);background:rgba(215,0,21,.08)}
+.feedback{border-radius:12px;padding:13px 16px;margin:12px 0;background:var(--chip);line-height:1.6;display:none}
+.feedback.show{display:block}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:650;padding:10px 0;line-height:1.45}
+.check{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer;line-height:1.5}
+.check input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--acc2)}
+.flash{min-height:190px;display:grid;place-items:center;text-align:center;font-size:20px;font-weight:650;line-height:1.45;padding:26px;cursor:pointer}
+.small{font-size:13.5px;color:var(--mut);line-height:1.55}
+.med{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:7px 0;flex-wrap:wrap}
+.med b{font-size:15.5px}.med .g{font-size:13px;color:var(--mut)}
+#menuBtn{display:none}
+@media(max-width:820px){
+ body{padding:0}.win{border-radius:0;border:0;box-shadow:none}
+ .layout{grid-template-columns:minmax(0,1fr)}
+ aside{display:none;border-right:0;border-bottom:1px solid var(--line);max-height:62vh;overflow:auto}
+ aside.open{display:block}
+ #menuBtn{display:inline-block}
+ .lights{display:none}
+ main{padding-top:20px}
+ th,td{padding:8px 9px;font-size:13.5px}
+}
+</style>
+</head>
+<body>
+<div class="win">
+<div class="toolbar">
+ <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+ <button class="btn ghost small" id="menuBtn" aria-expanded="false">☰ Módulos</button>
+ <h1>Farmacología y prescripción en enfermería · México</h1>
+ <button class="btn ghost small" id="themeBtn">🌙 Oscuro</button>
+</div>
+<div id="progress"><i></i></div>
+<div class="layout">
+<aside id="sidebar" aria-label="Navegación de la guía">
+ <h2>Empieza aquí</h2>
+ <button class="navbtn on" data-go="inicio"><span class="ic">⌂</span>Inicio y ruta de estudio</button>
+ <button class="navbtn" data-go="cursos"><span class="ic">✓</span>Tus cursos EDUC@DS</button>
+ <h2>Módulos</h2>
+ <button class="navbtn" data-go="m1"><span class="ic">1</span>Estado actual y antecedentes</button>
+ <button class="navbtn" data-go="m2"><span class="ic">2</span>Marco normativo y ético</button>
+ <button class="navbtn" data-go="m3"><span class="ic">3</span>CNIS y modalidades I / C / ERA-EPA</button>
+ <button class="navbtn" data-go="m4"><span class="ic">4</span>Farmacología clínica esencial</button>
+ <button class="navbtn" data-go="m5"><span class="ic">5</span>Cálculo seguro de dosis</button>
+ <button class="navbtn" data-go="m6"><span class="ic">6</span>Prescripción razonada y receta</button>
+ <button class="navbtn" data-go="m7"><span class="ic">7</span>Grupos terapéuticos del 1.er nivel</button>
+ <button class="navbtn" data-go="m8"><span class="ic">8</span>Poblaciones especiales</button>
+ <button class="navbtn" data-go="m9"><span class="ic">9</span>Prescripción segura y farmacovigilancia</button>
+ <button class="navbtn" data-go="m10"><span class="ic">10</span>Cuidados y adherencia</button>
+ <h2>Practica</h2>
+ <button class="navbtn" data-go="banco"><span class="ic">?</span>Banco de preguntas</button>
+ <button class="navbtn" data-go="casos"><span class="ic">⚑</span>Casos: ¿I, C, no procede o referir?</button>
+ <button class="navbtn" data-go="flash"><span class="ic">▦</span>Flashcards</button>
+ <button class="navbtn" data-go="glosario"><span class="ic">Aa</span>Glosario</button>
+ <button class="navbtn" data-go="biblio"><span class="ic">§</span>Fuentes y bibliografía</button>
+</aside>
+<main id="main">
+
+<section class="page on" id="inicio">
+ <div class="hero"><span class="k">Guía de estudio personal · Aguascalientes, México</span>
+ <h2>Prescribir bien es cuidar: farmacología para enfermería en el primer nivel</h2>
+ <p class="lead">Desde el 21 de octubre de 2025, México tiene lineamientos nuevos que ordenan qué puede prescribir enfermería, en qué modalidad y dónde. Esta guía junta eso con la farmacología que necesitas dominar antes de tu servicio social: qué hace el fármaco en el cuerpo, cómo calcular sin equivocarte, cómo razonar una receta y cómo detectar a tiempo un problema de medicación.</p></div>
+ <div class="note warn"><b>Antes de empezar, esto es material de estudio.</b> No sustituye las Guías de Práctica Clínica (GPC), el Compendio Nacional de Insumos para la Salud (CNIS), los protocolos de tu institución ni el criterio clínico. Regla de oro que se repite en toda la guía: <b>ante la duda, no prescribas: valora, consulta y refiere.</b> Información verificada el 18 de diciembre de 2026 contra fuentes oficiales (ver Fuentes).</div>
+ <h3>La idea en 30 segundos</h3>
+ <div class="grid">
+  <div class="card"><b>¿Quién?</b>Licenciadas y licenciados en Enfermería con cédula, y pasantes de licenciatura en servicio social con autorización provisional — con límites distintos para cada quien.</div>
+  <div class="card"><b>¿Dónde?</b>Solo en establecimientos del Sistema Nacional de Salud que brinden atención primaria: centros de salud, unidades móviles, brigadas, programas sociales y comunitarios. No es una facultad para consulta privada.</div>
+  <div class="card"><b>¿Qué?</b>Solo medicamentos del CNIS incluidos en la lista del Acuerdo del DOF, cada uno con su modalidad: <span class="chip i">I autónoma</span> <span class="chip c">C colaborativa</span> <span class="chip e">ERA/EPA</span></div>
+  <div class="card"><b>¿Cómo?</b>Con valoración clínica, base en NOM, protocolos y GPC, receta institucional completa, educación al paciente, seguimiento y farmacovigilancia.</div>
+ </div>
+ <h3>Ruta de estudio sugerida (6 semanas, ritmo tranquilo)</h3>
+ <div class="tblwrap"><table>
+ <tr><th>Semana</th><th>Módulos</th><th>Meta al terminar</th></tr>
+ <tr><td>1</td><td>1 y 2</td><td>Explicar con tus palabras qué cambió en 2025 y dónde están tus límites legales y éticos.</td></tr>
+ <tr><td>2</td><td>3</td><td>Usar el buscador de la lista DOF y decir, de memoria, 15 fármacos I y 10 fármacos C frecuentes.</td></tr>
+ <tr><td>3</td><td>4 y 5</td><td>Explicar ADME, vida media e interacciones; resolver cálculos mg/kg y goteo sin error en el simulador.</td></tr>
+ <tr><td>4</td><td>6 y 7</td><td>Aplicar los 6 pasos OMS a un caso y armar una receta completa sin datos faltantes.</td></tr>
+ <tr><td>5</td><td>8 y 9</td><td>Reconocer riesgos en embarazo, niñez, adulto mayor; saber qué es una SRAM y en qué plazo se notifica.</td></tr>
+ <tr><td>6</td><td>10 + práctica</td><td>Educar para la adherencia, conciliar medicamentos y resolver los casos integradores y el banco completo.</td></tr>
+ </table></div>
+ <h3>Tu avance</h3>
+ <p>Marca cada módulo cuando lo termines. El avance y el tema claro/oscuro se guardan en este navegador, así que puedes cerrar y seguir donde ibas.</p>
+ <div id="homeCheck"></div>
+ <p class="small" id="homeProgress"></p>
+</section>
+
+<section class="page" id="cursos">
+ <h2>Tus cursos</h2>
+ <p class="lead">Esta guía nace de las seis constancias que subiste de la serie EDUC@DS / DGCES de la Secretaría de Salud, «Prescripción de Medicamentos por Enfermería». Cada módulo de aquí desarrolla uno de esos temas con fuentes oficiales públicas.</p>
+ <div class="tblwrap"><table>
+ <tr><th>Curso aprobado</th><th>Fecha</th><th>Calificación</th><th>Dónde se desarrolla aquí</th></tr>
+ <tr><td>Estado actual de la Prescripción de enfermería, antecedentes y avances en México y el Mundo</td><td>16 ago 2026</td><td>10</td><td>Módulo 1</td></tr>
+ <tr><td>Marco normativo, ético y profesional de la prescripción de medicamentos por enfermería</td><td>16 ago 2026</td><td>10</td><td>Módulo 2</td></tr>
+ <tr><td>Compendio Nacional de Insumos y modalidades de prescripción</td><td>15 ago 2026</td><td>10</td><td>Módulo 3</td></tr>
+ <tr><td>Prescripción Razonada en Enfermería: Marco Regulatorio y Elaboración de Recetas</td><td>16 ago 2026</td><td>10</td><td>Módulos 4, 5, 6 y 7</td></tr>
+ <tr><td>Prescripción Segura: Problemas relacionados con la Medicación, Reacciones Adversas y Farmacovigilancia</td><td>16 ago 2026</td><td>9</td><td>Módulos 8 y 9</td></tr>
+ <tr><td>Cuidados en la Prescripción de Medicamentos por Enfermería y Adherencia terapéutica</td><td>15 ago 2026</td><td>10</td><td>Módulo 10</td></tr>
+ </table></div>
+ <div class="note"><b>Siguiente paso sugerido:</b> en el catálogo EDUC@DS hay un séptimo curso, el principal autogestivo «Prescripción de Medicamentos por Enfermería» (40 horas, 6 módulos, dirigido a licenciados y pasantes, con farmacología clínica y farmacovigilancia), del que no subiste constancia. Es el que amarra todo; vale la pena tomarlo antes o durante el servicio social. Catálogo: <a href="https://educads.dgces.salud.gob.mx/course/index.php?categoryid=16" target="_blank" rel="noopener">educads.dgces.salud.gob.mx</a>.</div>
+ <p class="small">Nota de honestidad: los documentos internos de cada curso en EDUC@DS piden iniciar sesión con tu cuenta, así que esta guía no se copió de ahí. Se construyó desde los títulos de tus cursos más fuentes oficiales públicas verificadas: el Acuerdo del DOF del 21/oct/2025, la Ley General de Salud, el Reglamento de Insumos para la Salud, la NOM-220-SSA1-2016 y la guía de buena prescripción de la OMS. Todo está citado en Fuentes.</p>
+</section>
+
+<section class="page" id="m1">
+ <h2>1 · Estado actual y antecedentes</h2>
+ <p class="lead">La prescripción por enfermería en México no nació en 2025: la ley la reconoce desde 2012. Lo nuevo es cómo se ordena. Entender la línea de tiempo te evita dos errores: creer que «antes no se podía nada» y creer que «ahora se puede todo».</p>
+ <h3>Línea de tiempo que sí debes saber</h3>
+ <div class="tblwrap"><table>
+ <tr><th>Fecha</th><th>Qué pasó</th><th>Por qué te importa</th></tr>
+ <tr><td>5 mar 2012</td><td>Se adiciona el artículo 28 Bis a la Ley General de Salud (LGS): los licenciados en Enfermería entran a la lista de profesionales que pueden prescribir.</td><td>Es el fundamento legal. Sin este artículo, ningún acuerdo posterior existiría.</td></tr>
+ <tr><td>8 mar 2017</td><td>Primer Acuerdo de lineamientos en el DOF: procedimiento y criterios para licenciados en Enfermería y pasantes.</td><td>Fue la primera reglamentación operativa. Hoy ya no está vigente.</td></tr>
+ <tr><td>29 nov 2019</td><td>Reforma a la LGS: el Cuadro Básico y el Catálogo de Insumos se sustituyen por el Compendio Nacional de Insumos para la Salud (CNIS); el 28 Bis se ajusta a esa denominación.</td><td>Por eso hoy se habla de «clave CNIS» y no de clave de cuadro básico.</td></tr>
+ <tr><td>30 abr 2020</td><td>El Consejo de Salubridad General emite el CNIS.</td><td>El CNIS es el universo del que sale tu lista de medicamentos.</td></tr>
+ <tr><td>21 oct 2025</td><td>Nuevo Acuerdo de lineamientos (Secretaría de Salud, DOF). Entró en vigor al día siguiente y dejó sin efectos el acuerdo de 2017.</td><td><b>Es la norma que manda hoy.</b> Introduce modalidades I, C y ERA/EPA con lista por grupo terapéutico.</td></tr>
+ </table></div>
+ <h3>¿Qué cambió en 2025, en concreto?</h3>
+ <ul>
+  <li><b>Modalidades explícitas.</b> Ya no es un «puede prescribir» genérico: cada medicamento trae su modalidad (I autónoma, C colaborativa, o C con ERA/EPA). La modalidad define si necesitas diagnóstico/plan médico previo.</li>
+  <li><b>Énfasis en atención primaria y territorio.</b> El Acuerdo pone el foco en primer contacto, unidades móviles, brigadas y programas sociales o comunitarios: justo donde muchas veces no hay médico disponible de inmediato.</li>
+  <li><b>Roles ampliados.</b> Se reconocen Enfermería de Rol Ampliado (ERA) y de Práctica Avanzada (EPA) con requisitos de experiencia y formación, y algunos fármacos quedan reservados a ese nivel cuando se prescriben de forma autónoma.</li>
+  <li><b>Receta más exigente.</b> Datos de quien prescribe, modalidad, clave CNIS, datos del paciente con peso y fecha de nacimiento (módulo 6).</li>
+  <li><b>Reconocimiento a enfermería obstétrica y perinatal</b> en el primer nivel, en línea con la NOM-020-SSA-2025 de partería.</li>
+ </ul>
+ <h3>En el mundo (contexto, no norma mexicana)</h3>
+ <p>Varios países llevan décadas con prescripción enfermera regulada —por ejemplo, Reino Unido con enfermeras prescriptoras independientes y complementarias, y Estados Unidos con enfermeras de práctica avanzada cuya autonomía varía por estado—. La lección común no es «copiar el modelo», sino el patrón: <b>formación específica + lista o alcance definido + registro + responsabilidad propia</b>. México está en esa ruta, pero con su propio diseño: atención primaria pública y modalidades. No extrapoles facultades de otro país a tu práctica en Aguascalientes.</p>
+ <div class="note"><b>Ejemplo aterrizado:</b> en una brigada comunitaria del ISSEA o de IMSS-Bienestar en una localidad alejada, una licenciada en Enfermería puede valorar a una persona con dolor musculoesquelético y prescribir de forma autónoma un analgésico de modalidad I si la valoración y la GPC lo respaldan. La misma profesional, en una clínica privada, no puede usar esta facultad: el Acuerdo solo aplica en establecimientos del Sistema Nacional de Salud con atención primaria.</div>
+ <h3>Errores frecuentes</h3>
+ <ul><li>Citar el acuerdo de 2017 como vigente. Ya no lo es.</li><li>Decir «la enfermería ya puede recetar de todo». No: lista cerrada del CNIS con modalidad por fármaco.</li><li>Confundir «puedo administrar» (indicación médica en hospital) con «puedo prescribir» (decisión y receta propias en primer nivel).</li></ul>
+ <div class="quizbox" data-q="0,1"></div>
+</section>
+
+<section class="page" id="m2">
+ <h2>2 · Marco normativo, ético y profesional</h2>
+ <p class="lead">Prescribir es un acto profesional con consecuencias legales. Tu protección no es «tener buena intención»: es actuar dentro del alcance, documentar y saber cuándo no prescribir.</p>
+ <h3>Las reglas duras (numeral QUINTO del Acuerdo 2025)</h3>
+ <ol>
+  <li><b>Cédula profesional</b> o, si eres pasante, <b>autorización provisional</b> para ejercer, emitida por la autoridad educativa competente.</li>
+  <li><b>Solo en establecimientos del Sistema Nacional de Salud que brinden atención primaria</b>, incluyendo unidades móviles, brigadas y programas sociales y comunitarios.</li>
+  <li><b>Solo medicamentos del CNIS</b> incluidos en la lista del Acuerdo y en la modalidad que les corresponde.</li>
+  <li><b>Formato de receta institucional</b> de la institución donde prestas el servicio.</li>
+  <li>Prescripción con base en <b>NOM, lineamientos técnicos, protocolos de atención y Guías de Práctica Clínica</b>, y observando la normativa de <b>farmacovigilancia</b>.</li>
+ </ol>
+ <p>Además, el responsable sanitario del establecimiento debe implementar mecanismos de <b>capacitación, control y supervisión</b> de la prescripción. Si en tu unidad no hay esos mecanismos claros, pregunta antes de prescribir: eso también es seguridad.</p>
+ <h3>¿Y si eres pasante? (numeral DÉCIMO)</h3>
+ <p>Como pasante de Enfermería de nivel licenciatura podrás prescribir los medicamentos de la lista, en modalidades <b>I y C</b>, en el establecimiento donde haces tu servicio social, <b>cuando no se encuentre</b> un médico, médico homeópata, cirujano dentista o licenciado en Enfermería que pueda valorar, diagnosticar y prescribir, <b>y para dar continuidad</b> a un tratamiento prescrito previamente. Fíjate en la lógica: no es autonomía plena de entrada; es cobertura y continuidad bajo condiciones.</p>
+ <h3>Lo que nunca entra</h3>
+ <div class="grid">
+  <div class="card"><b>Grupo 2 · Anestesia</b><span class="chip no">No aplica</span></div>
+  <div class="card"><b>Grupo 16 · Oncología</b><span class="chip no">No aplica</span></div>
+  <div class="card"><b>Grupo 19 · Psiquiatría</b><span class="chip no">No aplica</span></div>
+  <div class="card"><b>Grupo 22 · Vacunas</b>Según el Programa de Vacunación Universal y disposiciones oficiales.</div>
+ </div>
+ <h3>Ética aplicada, sin discurso vacío</h3>
+ <ul>
+  <li><b>Competencia:</b> prescribir solo lo que sabes valorar, dosificar, vigilar y explicar. Si no dominas el fármaco, no lo prescribas aunque esté en modalidad I.</li>
+  <li><b>Autonomía del paciente:</b> informar beneficios, riesgos, alternativas (incluida la no farmacológica) y respetar su decisión.</li>
+  <li><b>Beneficencia y no maleficencia:</b> el mejor fármaco es el que, para <i>esta</i> persona, logra el objetivo con el menor riesgo. A veces es no dar medicamento.</li>
+  <li><b>Justicia:</b> usar denominación genérica y recursos del CNIS con criterio; no favorecer marcas ni intereses comerciales.</li>
+  <li><b>Confidencialidad y expediente:</b> lo que prescribes se registra. La NOM-004-SSA3-2012 regula el expediente clínico: si no está documentado, es como si no hubiera pasado… y eso te deja sin respaldo.</li>
+ </ul>
+ <h3>Cuándo NO prescribir y referir</h3>
+ <ul>
+  <li>Datos de alarma o diagnóstico incierto con riesgo (dolor torácico, disnea, fiebre en lactante pequeño, signos neurológicos, sangrado, ideación suicida, etc.).</li>
+  <li>El fármaco que necesita es C y no hay diagnóstico/plan médico previo ni forma de colaborar.</li>
+  <li>Alergia conocida o sospechada al fármaco o grupo, sin alternativa segura.</li>
+  <li>Embarazo, niñez, adulto mayor frágil o insuficiencia renal/hepática cuando no puedes verificar seguridad en GPC/CNIS.</li>
+  <li>No hay forma de dar seguimiento ni de que el paciente regrese si empeora.</li>
+ </ul>
+ <div class="note warn"><b>Responsabilidad:</b> quien firma la receta responde por ella. «Me dijeron que lo diera» no sustituye tu valoración. Si una indicación te parece insegura, aclárala y documéntala antes de firmar o administrar.</div>
+ <div class="quizbox" data-q="2,3"></div>
+</section>
+
+<section class="page" id="m3">
+ <h2>3 · CNIS y modalidades I / C / ERA-EPA</h2>
+ <p class="lead">El CNIS agrupa, caracteriza y codifica los insumos para la salud a los que se ajustan las instituciones públicas. De ese universo, el Acuerdo 2025 selecciona los medicamentos que enfermería puede prescribir y les asigna modalidad. Esta es la lista completa del numeral NOVENO: búscala, fíltrala y apréndete los frecuentes.</p>
+ <div class="grid">
+  <div class="card"><b><span class="chip i">I</span> Inicial o autónoma</b>Indicas, usas y autorizas la dispensación de forma autónoma, tras valoración clínica completa, diagnóstico del problema y plan terapéutico, sin intervención del médico.</div>
+  <div class="card"><b><span class="chip c">C</span> Colaborativa</b>Indicas y autorizas en colaboración con el profesional de medicina, con o sin su presencia en el lugar. Generalmente hay diagnóstico y/o prescripción médica previa y un plan de gestión clínica acordado. No diagnosticas la enfermedad: gestionas el tratamiento.</div>
+  <div class="card"><b><span class="chip e">ERA / EPA</span> Rol ampliado / Práctica avanzada</b>ERA: licenciatura + al menos 3 años de experiencia en servicios de salud + capacitación clínica y comunitaria específica acreditada. EPA: formación mínima de maestría de práctica avanzada y competencias avanzadas. Algunos fármacos marcados «C, ERA/EPA» solo se prescriben de forma autónoma en este nivel; si no eres ERA/EPA, van en colaborativa.</div>
+ </div>
+ <div class="note warn"><b>Estar en la lista no autoriza cualquier indicación ni cualquier dosis.</b> Manda tu valoración, la GPC o protocolo, la presentación y clave del CNIS, la modalidad y las características del paciente. La lista responde «¿puedo, y en qué modalidad?»; la clínica responde «¿debo, para esta persona, hoy?».</div>
+ <h3>Buscador de la lista del DOF (numeral NOVENO)</h3>
+ <label class="f" for="medSearch">Buscar medicamento</label>
+ <input type="search" id="medSearch" placeholder="Ej. metformina, insulina, amoxicilina…">
+ <div class="row">
+  <div><label class="f" for="medGroup">Grupo terapéutico</label><select id="medGroup"><option value="">Todos los grupos</option></select></div>
+  <div><label class="f" for="medMode">Modalidad</label><select id="medMode"><option value="">Todas</option><option value="I">I · Autónoma</option><option value="C">C · Colaborativa</option><option value="ERA">C, ERA/EPA</option><option value="NO">No aplica</option></select></div>
+ </div>
+ <p class="small" id="medCount"></p>
+ <div id="medList"></div>
+ <p class="small">Transcripción de la tabla del Acuerdo publicado en el DOF el 21/oct/2025. Si algo no cuadra con el texto oficial, manda el DOF. Verifica siempre la presentación y clave vigentes en el CNIS.</p>
+ <h3>Patrones para memorizar (verifica en el buscador)</h3>
+ <ul>
+  <li><b>Analgesia básica = I:</b> paracetamol, ibuprofeno, metamizol, ácido acetilsalicílico.</li>
+  <li><b>Cardiología mixta:</b> captopril, enalapril, losartán, hidralazina, labetalol, metildopa y nifedipino = I; amlodipino, metoprolol, apixabán y la mayoría de los demás = C.</li>
+  <li><b>Endocrino:</b> metformina, glibenclamida, linagliptina, atorvastatina = I; insulina humana, levotiroxina, semaglutida, dapagliflozina = C.</li>
+  <li><b>Infecciosas:</b> amoxicilina, ampicilina, eritromicina, metronidazol, nitrofurantoína, albendazol = I; ciprofloxacino, levofloxacino, fosfomicina = C; dicloxacilina, doxiciclina y trimetoprima-sulfametoxazol = C, ERA/EPA.</li>
+  <li><b>Neurología = solo C:</b> ácido valproico, carbamazepina, fenitoína, valproato de magnesio. Continuidad colaborativa, nunca inicio autónomo.</li>
+ </ul>
+ <div class="quizbox" data-q="4,5"></div>
+</section>
+
+<section class="page" id="m4">
+ <h2>4 · Farmacología clínica esencial</h2>
+ <p class="lead">Dos preguntas ordenan todo: ¿qué le hace el cuerpo al fármaco? (farmacocinética) y ¿qué le hace el fármaco al cuerpo? (farmacodinamia). Si dominas eso, cada medicamento nuevo se vuelve predecible.</p>
+ <h3>Farmacocinética: ADME</h3>
+ <div class="flow"><span>Absorción</span><em>→</em><span>Distribución</span><em>→</em><span>Metabolismo</span><em>→</em><span>Excreción</span></div>
+ <div class="tblwrap"><table>
+ <tr><th>Proceso</th><th>Qué es</th><th>Qué lo altera en la práctica</th></tr>
+ <tr><td><b>Absorción</b></td><td>Paso del fármaco desde el sitio de administración a la circulación. La vía IV no tiene absorción: entra directo (biodisponibilidad 100%).</td><td>Alimentos, pH gástrico, forma farmacéutica (liberación prolongada), vía, irrigación del sitio, vómito/diarrea.</td></tr>
+ <tr><td><b>Distribución</b></td><td>Reparto por sangre y tejidos; unión a proteínas plasmáticas (solo la fracción libre actúa).</td><td>Desnutrición o enfermedad hepática (menos albúmina → más fármaco libre), embarazo, edad, barrera hematoencefálica y placentaria.</td></tr>
+ <tr><td><b>Metabolismo</b></td><td>Transformación química, sobre todo hepática (citocromo P450), para inactivar o activar el fármaco.</td><td>Enfermedad hepática, alcohol, inductores/inhibidores enzimáticos (interacciones), genética.</td></tr>
+ <tr><td><b>Excreción</b></td><td>Salida, principalmente renal; también biliar, pulmonar, sudor, leche materna.</td><td>Insuficiencia renal (se acumula), edad, deshidratación, pH urinario.</td></tr>
+ </table></div>
+ <h3>Conceptos que se usan diario</h3>
+ <ul>
+  <li><b>Vida media:</b> tiempo en que la concentración plasmática cae a la mitad. Sirve para estimar cada cuánto dosificar y cuánto tarda en eliminarse (unas 4–5 vidas medias para eliminarlo casi por completo o alcanzar estado estable).</li>
+  <li><b>Índice terapéutico:</b> distancia entre dosis eficaz y dosis tóxica. Estrecho = poco margen de error (ej. fenitoína, de modalidad C): exige monitoreo y precisión.</li>
+  <li><b>Agonista / antagonista:</b> el agonista activa el receptor; el antagonista lo bloquea. Piensa en llave que gira vs. llave que se atora en la cerradura.</li>
+  <li><b>Tolerancia, dependencia, resistencia:</b> tolerancia = necesitas más dosis para el mismo efecto; dependencia = el cuerpo se adapta y protesta al suspender; resistencia (antimicrobianos) = el microorganismo deja de responder. No son sinónimos.</li>
+  <li><b>Efecto de primer paso:</b> parte del fármaco oral se metaboliza en hígado antes de llegar a circulación general; por eso algunas dosis orales son mayores que las IV.</li>
+ </ul>
+ <h3>Vías y formas farmacéuticas</h3>
+ <div class="tblwrap"><table>
+ <tr><th>Vía</th><th>Ventaja</th><th>Cuidado de enfermería</th></tr>
+ <tr><td>Oral</td><td>Segura, cómoda, barata; ideal en primer nivel.</td><td>Deglución, ayuno/alimentos, no triturar formas de liberación prolongada o con cubierta entérica sin verificar.</td></tr>
+ <tr><td>Sublingual</td><td>Absorción rápida, evita primer paso.</td><td>No tragar ni masticar; mucosa íntegra.</td></tr>
+ <tr><td>Intramuscular / subcutánea</td><td>Útil si no puede tragar o se busca depósito.</td><td>Técnica, sitio, volumen, rotación (insulina), no aspirar salvo indicación específica del producto/protocolo.</td></tr>
+ <tr><td>Intravenosa</td><td>Acción inmediata y precisa.</td><td>Compatibilidad, velocidad de infusión, extravasación, doble verificación en fármacos de alto riesgo.</td></tr>
+ <tr><td>Tópica / oftálmica / inhalada</td><td>Efecto local con menos efecto sistémico.</td><td>Técnica correcta (inhalador con cámara espaciadora), higiene, no compartir goteros.</td></tr>
+ <tr><td>Rectal / vaginal</td><td>Alternativa cuando la oral no es viable; efecto local o sistémico.</td><td>Privacidad, posición, retención del óvulo/supositorio.</td></tr>
+ </table></div>
+ <h3>Interacciones: los tres mecanismos</h3>
+ <ol>
+  <li><b>Farmacocinéticas:</b> un fármaco cambia absorción, metabolismo o excreción de otro. Ej.: antiácidos con aluminio/magnesio pueden reducir la absorción de otros fármacos si se toman juntos — separa horarios según la ficha/GPC.</li>
+  <li><b>Farmacodinámicas:</b> efectos que se suman o se oponen. Ej.: dos fármacos que bajan la presión o que sedán, juntos, pueden bajarla o sedar de más; un AINE puede contrarrestar parte del efecto antihipertensivo y dañar riñón/estómago.</li>
+  <li><b>Con alimentos, alcohol y remedios:</b> pregunta siempre por alcohol, herbolaria, suplementos y automedicación. Lo «natural» también interactúa.</li>
+ </ol>
+ <div class="note"><b>Ejemplo:</b> una persona con hipertensión controlada con enalapril (I) empieza a tomar ibuprofeno (I) diario por dolor de rodilla sin avisar. Ambos están en tu lista, pero juntos exigen vigilancia: presión arterial, función renal y potasio. La lista te dice la modalidad; la farmacología te dice el riesgo.</div>
+ <div class="quizbox" data-q="6,7"></div>
+</section>
+
+<section class="page" id="m5">
+ <h2>5 · Cálculo y preparación segura de dosis</h2>
+ <p class="lead">La mayoría de los errores de cálculo no son de «no saber farmacología»: son de unidades, decimales y prisa. Aquí practicas el método y lo verificas paso a paso. Los números de los ejemplos son <b>educativos</b>, no indicaciones clínicas: la dosis real se verifica en CNIS/GPC para cada paciente.</p>
+ <h3>El método en 4 pasos</h3>
+ <ol>
+  <li><b>Escribe qué te piden</b> y en qué unidad (mg, mL, gotas/min).</li>
+  <li><b>Iguala unidades</b> antes de operar (1 g = 1,000 mg; 1 mg = 1,000 microgramos; 1 L = 1,000 mL).</li>
+  <li><b>Plantea la proporción</b> (regla de tres) y cancela unidades: si no cancelan, está mal planteado.</li>
+  <li><b>Verifica el sentido:</b> ¿el resultado es plausible? Una dosis 10 veces mayor suele ser un decimal corrido. En pediatría y fármacos de alto riesgo, doble verificación independiente.</li>
+ </ol>
+ <h3>Simulador 1 · Dosis por peso y volumen a administrar</h3>
+ <div class="card">
+  <div class="row">
+   <div><label class="f" for="cPeso">Peso del paciente (kg)</label><input type="number" id="cPeso" value="20" min="0" step="any"></div>
+   <div><label class="f" for="cMgKg">Dosis indicada (mg/kg) — ejemplo educativo</label><input type="number" id="cMgKg" value="10" min="0" step="any"></div>
+   <div><label class="f" for="cConc">Concentración disponible (mg/mL)</label><input type="number" id="cConc" value="50" min="0" step="any"></div>
+  </div>
+  <button class="btn" id="cBtn">Calcular paso a paso</button>
+  <div class="feedback" id="cOut"></div>
+ </div>
+ <h3>Simulador 2 · Goteo de infusión</h3>
+ <div class="card">
+  <div class="row">
+   <div><label class="f" for="gVol">Volumen total (mL)</label><input type="number" id="gVol" value="500" min="0" step="any"></div>
+   <div><label class="f" for="gHoras">Tiempo (horas)</label><input type="number" id="gHoras" value="8" min="0" step="any"></div>
+   <div><label class="f" for="gFactor">Factor del equipo (gotas/mL)</label><select id="gFactor"><option value="20">20 · normogotero</option><option value="60">60 · microgotero</option><option value="15">15</option><option value="10">10</option></select></div>
+  </div>
+  <button class="btn" id="gBtn">Calcular goteo</button>
+  <div class="feedback" id="gOut"></div>
+  <p class="small">Fórmula: gotas/min = (volumen mL × factor) ÷ (tiempo en minutos). Verifica siempre el factor impreso en el equipo que tienes en la mano; no lo supongas.</p>
+ </div>
+ <h3>Simulador 3 · ¿Cuánto dura el tratamiento?</h3>
+ <div class="card">
+  <div class="row">
+   <div><label class="f" for="dTabs">Tabletas por toma</label><input type="number" id="dTabs" value="1" min="0" step="any"></div>
+   <div><label class="f" for="dVeces">Tomas al día</label><input type="number" id="dVeces" value="3" min="0" step="any"></div>
+   <div><label class="f" for="dDias">Días de tratamiento</label><input type="number" id="dDias" value="7" min="0" step="any"></div>
+   <div><label class="f" for="dCaja">Tabletas por caja</label><input type="number" id="dCaja" value="20" min="1" step="any"></div>
+  </div>
+  <button class="btn" id="dBtn">Calcular cantidad a surtir</button>
+  <div class="feedback" id="dOut"></div>
+ </div>
+ <h3>Errores que debes cazar</h3>
+ <ul>
+  <li>Confundir mg con microgramos (error de 1,000 veces) y mL con cucharadas (una cucharada sopera ≈ 15 mL; mejor jeringa oral graduada en mL).</li>
+  <li>Escribir «.5» sin cero inicial o «5.0» con cero final innecesario: se lee mal. Escribe 0.5 y 5.</li>
+  <li>Abreviaturas peligrosas y letra ilegible: en la receta, claridad total.</li>
+  <li>Calcular con el peso «a ojo» en niños. Pesa, registra y usa ese peso.</li>
+  <li>No revisar caducidad, concentración y presentación antes de preparar.</li>
+ </ul>
+ <div class="quizbox" data-q="8,9"></div>
+</section>
+
+<section class="page" id="m6">
+ <h2>6 · Prescripción razonada y elaboración de receta</h2>
+ <p class="lead">La OMS propone un proceso de terapéutica razonada en 6 pasos. No es burocracia: es el orden mental que evita recetar «porque siempre se da eso».</p>
+ <div class="flow"><span>1 Definir el problema</span><em>→</em><span>2 Objetivo terapéutico</span><em>→</em><span>3 Elegir y comprobar</span><em>→</em><span>4 Iniciar / receta</span><em>→</em><span>5 Informar</span><em>→</em><span>6 Supervisar</span></div>
+ <ol>
+  <li><b>Definir el problema:</b> valoración completa, diagnóstico o problema de salud, gravedad, contexto, comorbilidades, alergias, medicamentos actuales. ¿Necesita fármaco o basta medida no farmacológica?</li>
+  <li><b>Especificar el objetivo terapéutico:</b> ¿curar, controlar, aliviar, prevenir? Con una meta verificable (ej. bajar la presión a la meta de la GPC, quitar el dolor para que duerma).</li>
+  <li><b>Elegir y comprobar el tratamiento:</b> compara alternativas por <b>eficacia, seguridad, conveniencia y costo</b>; verifica que sea adecuado para <i>esta</i> persona (embarazo, riñón, interacciones, adherencia probable) y que esté en tu modalidad.</li>
+  <li><b>Iniciar el tratamiento:</b> receta completa y registro en expediente.</li>
+  <li><b>Informar, instruir y advertir:</b> cómo tomarlo, qué esperar, qué efectos vigilar, cuándo regresar (módulo 10).</li>
+  <li><b>Supervisar (y detener si hace falta):</b> seguimiento, eficacia, efectos adversos, adherencia; ajustar, cambiar o suspender con criterio.</li>
+ </ol>
+ <h3>Qué debe llevar la receta (numeral DÉCIMO PRIMERO)</h3>
+ <div class="grid">
+  <div class="card"><b>Datos de quien prescribe</b>Nombre completo; cédula profesional o autorización provisional de pasante; profesión e institución donde cursó la licenciatura; firma autógrafa o electrónica validable; domicilio completo del establecimiento.</div>
+  <div class="card"><b>Datos de la prescripción</b>Fecha de emisión y vigencia; modalidad (I o C; si es C, nombre y cédula del profesional que prescribió/autorizó inicialmente y fecha); denominación genérica; clave CNIS; cantidad de presentaciones, forma farmacéutica, vía, concentración y contenido por caja o frasco; dosis, frecuencia y duración.</div>
+  <div class="card"><b>Datos del paciente</b>Nombre completo; fecha de nacimiento; peso; edad.</div>
+  <div class="card"><b>Reglas de forma</b>Sin tachaduras ni enmendaduras que hagan dudar de su autenticidad; no usar papel reutilizado con información que cause errores. Puede incluir indicaciones no farmacológicas. Se puede surtir en cualquier botica, droguería o farmacia legalmente instalada.</div>
+ </div>
+ <p>Esto se suma a lo general del Reglamento de Insumos para la Salud (arts. 28–32): receta con nombre, domicilio y cédula de quien prescribe, fecha y firma; dosis, presentación, vía, frecuencia y duración; denominación genérica (en instituciones públicas, solo genéricos del compendio/catálogo aplicable).</p>
+ <h3>Simulador · Arma la receta y detecta lo que falta</h3>
+ <p>Completa los campos como si fuera una receta real de modalidad C. Al validar, la guía te dice qué datos faltan o están incompletos. Deja algunos vacíos a propósito la primera vez para ver el detector trabajar.</p>
+ <div class="card">
+  <div class="row">
+   <div><label class="f" for="rPresc">Nombre de quien prescribe</label><input type="text" id="rPresc" placeholder="Ej. Lic. Enf. …"></div>
+   <div><label class="f" for="rCed">Cédula / autorización provisional</label><input type="text" id="rCed" placeholder="Número"></div>
+   <div><label class="f" for="rInst">Profesión e institución de estudios</label><input type="text" id="rInst" placeholder="Licenciatura en Enfermería, UAA"></div>
+  </div>
+  <div class="row">
+   <div><label class="f" for="rDom">Domicilio del establecimiento</label><input type="text" id="rDom" placeholder="Centro de salud…, Aguascalientes"></div>
+   <div><label class="f" for="rFecha">Fecha de emisión y vigencia</label><input type="text" id="rFecha" placeholder="18/12/2026 · vigencia …"></div>
+   <div><label class="f" for="rMod">Modalidad</label><select id="rMod"><option value="">Selecciona…</option><option value="I">I · Inicial o autónoma</option><option value="C">C · Colaborativa</option></select></div>
+  </div>
+  <div class="row">
+   <div><label class="f" for="rColab">Si es C: profesional que autorizó + cédula + fecha</label><input type="text" id="rColab" placeholder="Nombre, cédula, fecha"></div>
+   <div><label class="f" for="rPac">Paciente (nombre completo)</label><input type="text" id="rPac" placeholder="Nombre"></div>
+   <div><label class="f" for="rPacDatos">Fecha de nacimiento, edad y peso</label><input type="text" id="rPacDatos" placeholder="Ej. 03/05/1990 · 36 años · 70 kg"></div>
+  </div>
+  <div class="row">
+   <div><label class="f" for="rMed">Denominación genérica</label><input type="text" id="rMed" placeholder="Ej. metformina"></div>
+   <div><label class="f" for="rClave">Clave CNIS</label><input type="text" id="rClave" placeholder="Clave del compendio"></div>
+   <div><label class="f" for="rPres">Presentación: cantidad, forma, vía, concentración, contenido</label><input type="text" id="rPres" placeholder="1 caja, tabletas, oral, … mg, … tabletas"></div>
+  </div>
+  <div class="row">
+   <div><label class="f" for="rDosis">Dosis, frecuencia y duración</label><input type="text" id="rDosis" placeholder="… cada … h por … días"></div>
+   <div><label class="f" for="rFirma">Firma autógrafa o electrónica validable</label><select id="rFirma"><option value="">Selecciona…</option><option value="si">Sí, firmada</option><option value="no">Todavía no</option></select></div>
+  </div>
+  <button class="btn" id="rBtn">Validar receta</button>
+  <div class="feedback" id="rOut"></div>
+ </div>
+ <div class="quizbox" data-q="10,11"></div>
+</section>
+
+<section class="page" id="m7">
+ <h2>7 · Grupos terapéuticos del primer nivel</h2>
+ <p class="lead">No necesitas memorizar 150 fármacos de golpe: necesitas dominar los grupos que verás cada semana en un centro de salud de Aguascalientes, su modalidad y los cuidados de enfermería que los acompañan. Las dosis concretas se verifican en GPC/CNIS; aquí va el razonamiento.</p>
+
+ <h3>Analgesia (Grupo 1 · todo I)</h3>
+ <p>Paracetamol, ibuprofeno, metamizol y ácido acetilsalicílico. Cuidados: valora causa del dolor (no tapes un abdomen agudo), pregunta por alergia a AINE/AAS, úlcera, asma, anticoagulantes, embarazo y alcohol. Paracetamol: ojo con duplicarlo en productos combinados para gripa — la sobredosis daña el hígado. AINE (ibuprofeno): estómago, riñón y presión arterial; el menor tiempo y dosis eficaz según GPC. AAS en niños/adolescentes con infección viral: riesgo de síndrome de Reye, evítalo salvo indicación específica.</p>
+
+ <h3>Cardiología (Grupo 3 · mixto)</h3>
+ <p>Hipertensión es el pan diario. I: captopril, enalapril (IECA), losartán (ARA-II), hidralazina, labetalol, metildopa, nifedipino, AAS. C: amlodipino, metoprolol, bisoprolol, clortalidona, apixabán, entre otros. Cuidados: técnica correcta de toma de presión (reposo, manguito adecuado, sin café/ejercicio previo), adherencia, tos seca con IECA, mareo/hipotensión al levantarse, edema con calcioantagonistas, no suspender de golpe betabloqueadores. IECA/ARA-II en embarazo: contraindicados por daño fetal — pregunta siempre por posibilidad de embarazo. Metildopa y labetalol son clásicos en embarazo hipertensivo dentro de protocolos.</p>
+
+ <h3>Endocrinología y metabolismo (Grupo 5)</h3>
+ <p>Diabetes: metformina y glibenclamida = I; insulina humana, semaglutida, dapagliflozina/empagliflozina, sitagliptina = C; linagliptina = I. Lípidos: atorvastatina y pravastatina = I. Cuidados: hipoglucemia (sobre todo sulfonilureas e insulina: temblor, sudor, confusión; enseña a reconocerla y tratarla según protocolo), técnica de aplicación y rotación de insulina, conservación (no congelar), pie diabético, metas y laboratorios de control según GPC. Metformina: molestia gastrointestinal y precaución si hay daño renal o estudios con contraste — verifica en GPC.</p>
+
+ <h3>Infecciosas y parasitarias (Grupo 6) · antimicrobianos con cabeza</h3>
+ <p>I: amoxicilina, ampicilina, bencilpenicilina procaínica, eritromicina, metronidazol, nistatina, nitrofurantoína, albendazol. C: amoxicilina-ácido clavulánico, ciprofloxacino, levofloxacino, fosfomicina. C, ERA/EPA: dicloxacilina, doxiciclina, trimetoprima-sulfametoxazol.</p>
+ <ul>
+  <li><b>No todo cuadro respiratorio necesita antibiótico:</b> la mayoría de resfriados son virales. Prescribir antibiótico «por si acaso» alimenta resistencia y expone a RAM.</li>
+  <li>Pregunta por <b>alergia a penicilinas</b> y documenta la reacción exacta (¿ronchas? ¿dificultad para respirar?).</li>
+  <li>Enseña a <b>completar el esquema</b> indicado, horarios y qué hacer si olvida una dosis; no compartir ni guardar sobrantes.</li>
+  <li>Fluoroquinolonas (cipro/levo, modalidad C): no son primera línea para todo; tienen advertencias serias (tendones, sistema nervioso) — por eso van en colaborativa.</li>
+  <li>Nitrofurantoína: útil en infección urinaria baja según GPC; tiñe la orina, tómalo en cuenta al educar.</li>
+ </ul>
+
+ <h3>Gastroenterología (Grupo 8 · casi todo I)</h3>
+ <p>Antiácidos (aluminio/magnesio), bismuto, butilhioscina, lactulosa, loperamida, metoclopramida, omeprazol/pantoprazol/rabeprazol, plantago, polietilenglicol, senósidos. Cuidados: datos de alarma (sangrado, vómito persistente, dolor intenso, pérdida de peso) = referir, no solo «dar algo para la gastritis». Diarrea: lo primero es hidratación con electrolitos orales (Grupo 21, I); la loperamida no sustituye líquidos ni se usa a ciegas con fiebre/sangre en heces. Estreñimiento: fibra, agua, actividad y revisar fármacos que lo causan.</p>
+
+ <h3>Gineco-obstetricia y planificación familiar (Grupos 9 y 18)</h3>
+ <p>Planificación (I): desogestrel-etinilestradiol, levonorgestrel, noretisterona-estradiol, noretisterona-etinilestradiol. Gineco (I): estrógenos conjugados, metronidazol, mifepristona, nistatina; nitrofural = C, ERA/EPA. Cuidados: consejería sin juicio, criterios de elegibilidad de anticonceptivos (presión arterial, migraña con aura, tabaquismo y edad, trombosis), qué hacer ante olvido de pastilla, signos de alarma. Todo dentro de protocolos y NOM aplicables; ante duda de elegibilidad, refiere.</p>
+
+ <h3>Neumología (Grupo 13) e inmunoalérgicas (Grupo 7)</h3>
+ <p>I: ambroxol, bromhexina, benzonatato, dextrometorfano, loratadina. C, ERA/EPA: beclometasona inhalada, salbutamol, clorfenamina. Cuidados: técnica inhalatoria con cámara espaciadora (la mayoría de «no me funciona el inhalador» es técnica), enjuague bucal tras corticoide inhalado, plan de acción en asma, datos de alarma respiratoria. Antihistamínicos de primera generación (clorfenamina) sedan: cuidado al manejar.</p>
+
+ <h3>Reumatología/traumatología (Grupo 20), dermatología (4), oftalmología (15), ORL (17), hematología (10), nefro-urología (12), nutriología (Cat. VI)</h3>
+ <p>AINE tópicos/sistémicos según modalidad (diclofenaco y naproxeno = I; ketoprofeno, meloxicam, piroxicam, sulindaco = C, ERA/EPA), dexametasona y betametasona = I con respeto a sus efectos sistémicos. Dermatología casi todo I (miconazol, isoconazol, permetrina, óxido de zinc, sulfadiazina de plata…). Hematología: fumarato/sulfato ferroso y fitomenadiona = I; clopidogrel y enoxaparina = C. Nefro: hidroclorotiazida = I; furosemida, espironolactona, fenazopiridina = C. Nutriología: ácido fólico, complejo B, multivitaminas = I (ácido fólico en edad fértil/embarazo según protocolo).</p>
+ <div class="note"><b>Actividad:</b> en el buscador del módulo 3, filtra por grupo y modalidad y elige 3 fármacos que verías en tu centro de salud. Para cada uno escribe: modalidad, para qué se usa en primer nivel, un cuidado de enfermería y una señal de alarma. Eso es estudiar como prescriptor, no como memorizador.</div>
+ <div class="quizbox" data-q="12,13"></div>
+</section>
+
+<section class="page" id="m8">
+ <h2>8 · Poblaciones especiales</h2>
+ <p class="lead">El mismo fármaco no es el mismo riesgo en todos los cuerpos. Antes de prescribir, ubica a la persona en este mapa.</p>
+ <div class="grid">
+  <div class="card"><b>Embarazo</b>La placenta no es una barrera perfecta. Pregunta por embarazo posible antes de prescribir; evita IECA/ARA-II y estatinas, usa AINE solo con criterio y según trimestre/GPC, y recuerda que también hay riesgo en <i>no</i> tratar (hipertensión, diabetes, infección). Ante duda: GPC y referencia.</div>
+  <div class="card"><b>Lactancia</b>Muchos fármacos pasan en pequeñas cantidades a la leche. No suspendas lactancia por reflejo: verifica compatibilidad en fuentes confiables/GPC y valora beneficio-riesgo con la madre.</div>
+  <div class="card"><b>Niñez</b>Dosis por peso (pesa siempre), formas líquidas con jeringa oral en mL, nada de «media pastilla de adulto» a ojo. AAS y riesgo de Reye; tetraciclinas y fluoroquinolonas con restricciones por edad según GPC. Educa al cuidador y verifica que entendió.</div>
+  <div class="card"><b>Adulto mayor y polifarmacia</b>Menos función renal, más sensibilidad a sedantes y anticolinérgicos, riesgo de caídas. Revisa la lista completa: duplicidades, fármacos «en cascada» (uno para tratar el efecto de otro) y lo que ya no tiene indicación. Menos, pero bien indicados.</div>
+  <div class="card"><b>Insuficiencia renal</b>Lo que se excreta por riñón se acumula. AINE, metformina, aminoglucósidos y muchos otros exigen ajuste o evitarse según función renal y GPC. Hidratación y laboratorios de control.</div>
+  <div class="card"><b>Insuficiencia hepática</b>Metabolismo lento = efecto más intenso y prolongado. Paracetamol con especial cuidado en enfermedad hepática y consumo de alcohol; verifica dosis máxima en GPC/ficha.</div>
+  <div class="card"><b>Alergias</b>Pregunta siempre, documenta fármaco y reacción. Alergia grave previa (anafilaxia, dificultad respiratoria, edema) = no reexponer y referir. Intolerancia (molestia gástrica) no es alergia: distinguirlo evita negar tratamientos útiles.</div>
+  <div class="card"><b>Comorbilidad y fragilidad</b>Diabetes + hipertensión + riñón es un triángulo frecuente: cada fármaco nuevo se revisa contra los otros dos problemas y contra la lista completa.</div>
+ </div>
+ <div class="note warn"><b>Caso típico de primer nivel:</b> adulto mayor con hipertensión y dolor de rodilla que ya toma enalapril y se automedica ibuprofeno diario, además de un «remedio» para dormir. Tu trabajo no es solo «dar algo para el dolor»: es conciliar la lista, detectar el riesgo renal/presión/caídas, educar y acordar un plan seguro, en colaboración si hace falta.</div>
+ <div class="quizbox" data-q="14,15"></div>
+</section>
+
+<section class="page" id="m9">
+ <h2>9 · Prescripción segura y farmacovigilancia</h2>
+ <p class="lead">Prescribir seguro es un sistema: valorar, elegir, escribir claro, educar, seguir y reportar lo que salga mal o inesperado. La farmacovigilancia no es «acusar» a nadie: es aprender del sistema.</p>
+ <h3>Conceptos que no se deben mezclar</h3>
+ <div class="tblwrap"><table>
+ <tr><th>Término</th><th>Qué significa</th></tr>
+ <tr><td><b>PRM</b> · Problema relacionado con la medicación</td><td>Cualquier situación que causa o puede causar un resultado negativo asociado al uso de medicamentos: indicación sin tratamiento, fármaco innecesario, dosis inadecuada, interacción, falta de adherencia, etc.</td></tr>
+ <tr><td><b>Error de medicación</b></td><td>Fallo en prescripción, transcripción, dispensación, administración o monitoreo. Muchos son prevenibles con sistema, no con regaños.</td></tr>
+ <tr><td><b>RAM</b> · Reacción adversa a medicamento</td><td>Respuesta nociva y no intencionada a un medicamento a dosis normalmente utilizadas, con relación causal al menos razonablemente posible.</td></tr>
+ <tr><td><b>SRAM</b> · Sospecha de RAM</td><td>Manifestación clínica supuestamente atribuida a un medicamento. <b>Se notifica la sospecha, sin esperar certeza.</b> Si esperas a estar seguro, el sistema aprende tarde.</td></tr>
+ <tr><td><b>Evento adverso (EA)</b></td><td>Suceso médico indeseable durante el tratamiento, sin que necesariamente haya relación causal con el fármaco.</td></tr>
+ <tr><td><b>ESAVI</b></td><td>Evento supuestamente atribuible a la vacunación o inmunización: manifestación tras vacunar, supuestamente atribuida a la vacuna.</td></tr>
+ </table></div>
+ <h3>¿Cuándo es grave?</h3>
+ <p>Un caso es grave si causa la muerte, pone en peligro la vida, requiere o prolonga hospitalización, causa incapacidad permanente o significativa, produce alteraciones o malformaciones en el recién nacido, o es médicamente importante.</p>
+ <h3>NOM-220-SSA1-2016: plazos que debes conocer</h3>
+ <p>La NOM-220-SSA1-2016, «Instalación y operación de la farmacovigilancia», se publicó en el DOF el 19/jul/2017 y se modificó el 30/sep/2020; esa versión es la vigente. El PROY-NOM-220-SSA1-2024 es un <b>proyecto</b>: todavía no obliga. Plazos máximos de notificación para el <b>Sistema Nacional de Salud</b> (días naturales, desde que se conoce el caso):</p>
+ <div class="tblwrap"><table>
+ <tr><th>Situación</th><th>Plazo máximo</th></tr>
+ <tr><td>SRAM / EA / RAM <b>grave</b></td><td><b>7 días naturales</b></td></tr>
+ <tr><td>SRAM / EA / RAM <b>no grave</b></td><td><b>90 días naturales</b></td></tr>
+ <tr><td>Dos o más casos graves semejantes, mismo lugar, medicamento y lote</td><td><b>De inmediato, sin exceder 48 horas</b></td></tr>
+ <tr><td>ESAVI <b>grave</b></td><td><b>De inmediato, sin exceder 48 horas</b></td></tr>
+ <tr><td>ESAVI <b>no grave</b></td><td><b>7 días</b></td></tr>
+ </table></div>
+ <p>En tu unidad, la notificación sigue la ruta institucional hacia la unidad/centro de farmacovigilancia correspondiente y de ahí al Centro Nacional de Farmacovigilancia de COFEPRIS. Pregunta en tu servicio cuál es el formato y el responsable: eso se aprende el primer día, no cuando ocurre el evento.</p>
+ <h3>Qué datos lleva una buena notificación</h3>
+ <ul>
+  <li>Paciente: edad, sexo, peso, antecedentes relevantes (sin exponer datos innecesarios).</li>
+  <li>Medicamento sospechoso: denominación genérica, presentación, dosis, vía, fechas de inicio/suspensión, lote si se conoce.</li>
+  <li>Reacción: descripción, fecha de inicio, gravedad, evolución y desenlace.</li>
+  <li>Otros medicamentos y enfermedades concomitantes; qué pasó al suspender (y si se reexpuso, solo si ocurrió, nunca provocarlo).</li>
+  <li>Datos de quien notifica para poder dar seguimiento.</li>
+ </ul>
+ <h3>Barreras de seguridad en cada prescripción</h3>
+ <ul>
+  <li>Los «correctos» antes de administrar y también al prescribir: paciente, medicamento, dosis, vía, horario, registro, educación y seguimiento.</li>
+  <li>Cuidado con nombres parecidos y presentaciones parecidas; lee la etiqueta completa, no solo el color.</li>
+  <li>Lista actualizada de medicamentos y alergias visible en el expediente; conciliación en cada visita (módulo 10).</li>
+  <li>Si detectas un error (tuyo o del sistema): atiende al paciente, avisa, documenta y notifica por la ruta institucional. Ocultarlo es el único error imperdonable.</li>
+ </ul>
+ <div class="quizbox" data-q="16,17"></div>
+</section>
+
+<section class="page" id="m10">
+ <h2>10 · Cuidados y adherencia terapéutica</h2>
+ <p class="lead">El mejor tratamiento fracasa si la persona no puede o no quiere seguirlo. La adherencia no es «obediencia»: es un acuerdo informado que enfermería sabe construir.</p>
+ <h3>Por qué la gente no sigue el tratamiento (pregúntalo, no lo supongas)</h3>
+ <div class="grid">
+  <div class="card"><b>Comprensión</b>No entendió para qué, cómo o por cuánto tiempo. Lenguaje técnico y prisa son enemigos.</div>
+  <div class="card"><b>Efectos molestos</b>Tos, mareo, molestia gástrica, miedo a «depender» de la pastilla.</div>
+  <div class="card"><b>Acceso y costo</b>Desabasto, distancia a la unidad/farmacia, horarios de trabajo, cuidado de hijos o padres.</div>
+  <div class="card"><b>Creencias y contexto</b>«Si ya me siento bien, ya no la necesito», remedios caseros, experiencias previas, depresión o deterioro cognitivo.</div>
+  <div class="card"><b>Complejidad</b>Muchas tomas al día, horarios imposibles, tabletas que se parecen.</div>
+  <div class="card"><b>Relación</b>Si no confía o se sintió regañada, no regresa… y no te enteras.</div>
+ </div>
+ <h3>Entrevista breve que sí funciona</h3>
+ <ol>
+  <li><b>Abre sin juicio:</b> «Mucha gente tiene dificultad para tomar sus medicamentos todos los días. En la última semana, ¿cuántos días se le pasó alguna toma?»</li>
+  <li><b>Explora la barrera concreta</b> y acuerda una solución pequeña y realista (horario anclado a una rutina, pastillero, alarma, apoyo familiar).</li>
+  <li><b>Educa con teach-back:</b> «Quiero asegurarme de que expliqué bien: ¿me puede decir con sus palabras cómo va a tomarla y qué va a vigilar?» Si no puede, la explicación falló, no el paciente.</li>
+  <li><b>Deja por escrito</b> nombre genérico, horario, duración, qué hacer si olvida una dosis y señales de alarma, en letra grande y lenguaje simple.</li>
+ </ol>
+ <h3>Conciliación de medicamentos</h3>
+ <p>En cada visita, compara tres listas: lo que el expediente dice, lo que la persona realmente toma (incluye automedicación, herbolaria y lo que le compartieron) y lo que vas a prescribir hoy. Resuelve duplicidades, omisiones e interacciones antes de firmar. Pide que traiga sus cajas o una foto de ellas: «la pastillita blanca» no es información segura.</p>
+ <h3>Señales de alarma que todo paciente debe conocer</h3>
+ <ul>
+  <li>Dificultad para respirar, hinchazón de labios/lengua, ronchas generalizadas tras tomar el fármaco.</li>
+  <li>Sangrado, vómito o heces con sangre, dolor intenso nuevo.</li>
+  <li>Mareo con desmayo, confusión, somnolencia excesiva.</li>
+  <li>En diabetes: síntomas de hipoglucemia y qué hacer según su plan.</li>
+  <li>Fiebre persistente o empeoramiento pese al tratamiento en el plazo acordado.</li>
+ </ul>
+ <p>Acuerda siempre <b>cuándo y dónde regresar</b> y qué pasará en el seguimiento: qué se va a medir, qué laboratorios, y bajo qué condición se ajusta o suspende. Supervisar es el paso 6 de la OMS, no un extra.</p>
+ <div class="note ok"><b>Tu ventaja como enfermería:</b> conoces el territorio, la familia, los horarios reales y las barreras reales. Esa cercanía, con farmacología sólida y límites claros, es exactamente lo que el modelo de atención primaria busca.</div>
+ <div class="quizbox" data-q="18,19"></div>
+</section>
+
+<section class="page" id="banco">
+ <h2>Banco de preguntas</h2>
+ <p class="lead">Preguntas de razonamiento, no de memoria fotográfica. Cada respuesta explica el porqué. Filtra por tema o haz el banco completo.</p>
+ <div class="row">
+  <div><label class="f" for="quizTopic">Tema</label><select id="quizTopic"><option value="">Todos los temas</option></select></div>
+  <div><button class="btn" id="quizStart">Empezar</button></div>
+ </div>
+ <p class="small" id="quizScore"></p>
+ <div id="quizBox"></div>
+</section>
+
+<section class="page" id="casos">
+ <h2>Casos integradores</h2>
+ <p class="lead">Decide como en la vida real: <b>I</b> autónoma, <b>C</b> colaborativa, <b>no procede</b> o <b>referir</b>. Lee el caso completo antes de responder; los detalles cambian la decisión.</p>
+ <div id="caseBox"></div>
+</section>
+
+<section class="page" id="flash">
+ <h2>Flashcards</h2>
+ <p class="lead">Toca la tarjeta para voltearla. Marca si ya te la sabes o si hay que repasarla; al final verás tu conteo de la sesión.</p>
+ <div class="row">
+  <div><label class="f" for="flashTopic">Tema</label><select id="flashTopic"><option value="">Todos los temas</option></select></div>
+  <div><button class="btn ghost" id="flashShuffle">Mezclar</button></div>
+ </div>
+ <p class="small" id="flashCount"></p>
+ <div class="card flash" id="flashCard" role="button" tabindex="0" aria-label="Tarjeta de estudio, toca para voltear"></div>
+ <div class="row">
+  <button class="btn ghost" id="flashPrev">← Anterior</button>
+  <button class="btn" id="flashKnow">Ya me la sé ✓</button>
+  <button class="btn ghost" id="flashDont">Repasar ↺</button>
+  <button class="btn ghost" id="flashNext">Siguiente →</button>
+ </div>
+ <p class="small" id="flashScore"></p>
+</section>
+
+<section class="page" id="glosario">
+ <h2>Glosario</h2>
+ <label class="f" for="glossFilter">Buscar término</label>
+ <input type="search" id="glossFilter" placeholder="Ej. SRAM, modalidad, CNIS…">
+ <div id="glossList" style="margin-top:14px"></div>
+</section>
+
+<section class="page" id="biblio">
+ <h2>Fuentes y bibliografía</h2>
+ <p class="lead">Verificado el 18 de diciembre de 2026. Si una fuente oficial se actualiza, manda la versión vigente en el DOF o en el sitio de la institución.</p>
+ <ol>
+  <li>Secretaría de Salud. Acuerdo por el que se emiten los Lineamientos que determinan el procedimiento y los criterios para la prescripción de medicamentos a los que deberán sujetarse las personas licenciadas en Enfermería, así como las personas pasantes, en servicio social, de las carreras referidas en el artículo 28 Bis de la Ley General de Salud. Diario Oficial de la Federación, 21 de octubre de 2025. <a href="https://dof.gob.mx/nota_detalle_popup.php?codigo=5770458" target="_blank" rel="noopener">dof.gob.mx</a></li>
+  <li>Congreso de la Unión. Ley General de Salud, artículos 28 y 28 Bis (artículo adicionado DOF 05-03-2012; numeral reformado DOF 29-11-2019).</li>
+  <li>Reglamento de Insumos para la Salud, artículos 28 a 32 (prescripción y receta). <a href="https://imssbienestar.gob.mx/assets/doc/juridico/01_normatividad/01_marcojuridico/02_reglamentos/REGLAMENTO%20DE%20INSUMOS%20PARA%20LA%20SALUD.pdf" target="_blank" rel="noopener">imssbienestar.gob.mx (PDF)</a></li>
+  <li>Consejo de Salubridad General. Reglamento Interior de la Comisión del Compendio Nacional de Insumos para la Salud. DOF, 22 de noviembre de 2022. <a href="https://dof.gob.mx/nota_detalle.php?codigo=5671965&amp;fecha=22/11/2022" target="_blank" rel="noopener">dof.gob.mx</a></li>
+  <li>Secretaría de Salud / COFEPRIS. Norma Oficial Mexicana NOM-220-SSA1-2016, Instalación y operación de la farmacovigilancia (DOF 19-07-2017; modificación DOF 30-09-2020). <a href="https://dof.gob.mx/nota_detalle.php?codigo=5601541&amp;fecha=30/09/2020" target="_blank" rel="noopener">dof.gob.mx</a></li>
+  <li>Secretaría de Salud. Norma Oficial Mexicana NOM-004-SSA3-2012, Del expediente clínico.</li>
+  <li>Organización Mundial de la Salud. Guía de la buena prescripción: manual práctico (proceso de terapéutica razonada en seis pasos). Material de apoyo UNAM: <a href="https://repositorio-uapa.cuaed.unam.mx/repositorio/moodle/pluginfile.php/2927/mod_resource/content/1/UAPA-Buenas-Practicas-Prescripcion/index.html" target="_blank" rel="noopener">repositorio-uapa.cuaed.unam.mx</a></li>
+  <li>Dirección General de Calidad y Educación en Salud (DGCES), Secretaría de Salud. Plataforma EDUC@DS, categoría «Prescripción de Medicamentos por Enfermería». <a href="https://educads.dgces.salud.gob.mx/course/index.php?categoryid=16" target="_blank" rel="noopener">educads.dgces.salud.gob.mx</a></li>
+  <li>Centro Nacional de Excelencia Tecnológica en Salud (CENETEC). Guías de Práctica Clínica vigentes según padecimiento (consultar la aplicable a cada caso antes de prescribir).</li>
+ </ol>
+ <div class="note warn"><b>Aviso:</b> material de estudio personal. No sustituye las GPC, el CNIS, los protocolos institucionales ni el criterio clínico. Las dosis de los simuladores son ejemplos aritméticos educativos. Ante la duda, no prescribir y referir.</div>
+</section>
+
+</main>
+</div>
+</div>
+<script>
+"use strict";
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+/* Navegación */
+function go(id){$$("section.page").forEach(function(p){p.classList.toggle("on",p.id===id)});$$(".navbtn").forEach(function(b){b.classList.toggle("on",b.dataset.go===id)});$("#sidebar").classList.remove("open");$("#menuBtn").setAttribute("aria-expanded","false");window.scrollTo(0,0);}
+$$(".navbtn").forEach(function(b){b.addEventListener("click",function(){go(b.dataset.go)})});
+$("#menuBtn").addEventListener("click",function(){var s=$("#sidebar");s.classList.toggle("open");this.setAttribute("aria-expanded",s.classList.contains("open"))});
+/* Tema */
+function themeLabel(){var d=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);$("#themeBtn").textContent=d?"☀️ Claro":"🌙 Oscuro";}
+$("#themeBtn").addEventListener("click",function(){var cur=document.documentElement.dataset.theme;var dark=cur==="dark"||(!cur&&matchMedia("(prefers-color-scheme: dark)").matches);var next=dark?"light":"dark";document.documentElement.dataset.theme=next;try{localStorage.setItem("guia-farma:theme",next)}catch(e){}themeLabel();});
+themeLabel();
+/* Avance */
+var MODULES=["1 · Estado actual y antecedentes","2 · Marco normativo y ético","3 · CNIS y modalidades","4 · Farmacología clínica esencial","5 · Cálculo seguro de dosis","6 · Prescripción razonada y receta","7 · Grupos terapéuticos","8 · Poblaciones especiales","9 · Prescripción segura y farmacovigilancia","10 · Cuidados y adherencia","Banco de preguntas","Casos integradores","Flashcards"];
+var done={};try{done=JSON.parse(localStorage.getItem("guia-farma:done")||"{}")}catch(e){done={}}
+function renderProgress(){var n=MODULES.filter(function(m){return done[m]}).length;$("#homeProgress").textContent=n+" de "+MODULES.length+" bloques terminados ("+Math.round(n/MODULES.length*100)+"%).";document.querySelector("#progress i").style.width=(n/MODULES.length*100)+"%";}
+MODULES.forEach(function(m){var l=document.createElement("label");l.className="check";var c=document.createElement("input");c.type="checkbox";c.checked=!!done[m];c.addEventListener("change",function(){done[m]=c.checked;try{localStorage.setItem("guia-farma:done",JSON.stringify(done))}catch(e){}renderProgress();});l.appendChild(c);l.appendChild(document.createTextNode(m));$("#homeCheck").appendChild(l);});
+renderProgress();
+/* Lista DOF numeral NOVENO: [grupo, [[medicamento, modalidad],...]] modalidad I, C, E=C,ERA/EPA, NO */
+var DOF=[
+["Grupo 1 · Analgesia",[["Ácido acetilsalicílico","I"],["Ibuprofeno","I"],["Metamizol sódico","I"],["Paracetamol","I"]]],
+["Grupo 2 · Anestesia",[["No aplica","NO"]]],
+["Grupo 3 · Cardiología",[["Ácido acetilsalicílico","I"],["Amlodipino","C"],["Apixabán","C"],["Bisoprolol","C"],["Canagliflozina","C"],["Candesartán","C"],["Captopril","I"],["Clortalidona","C"],["Dapagliflozina","C"],["Empagliflozina","C"],["Enalapril","I"],["Eplerenona","C"],["Espironolactona","C"],["Felodipino","C"],["Hidralazina","I"],["Irbesartán","C"],["Labetalol","I"],["Lisinopril","C"],["Losartán","I"],["Metildopa","I"],["Metoprolol","C"],["Nifedipino","I"],["Olmesartán","C"],["Perindopril","C"],["Prazosina","C"],["Propranolol","C"],["Ramipril","C"],["Telmisartán","C"],["Trinitrato de glicerilo","C"],["Valsartán","C"],["Verapamilo","C"]]],
+["Grupo 4 · Dermatología",[["Aceite de almendras dulces","I"],["Alantoína y alquitrán de hulla","I"],["Alantoína, alquitrán de hulla y clioquinol","I"],["Antralina","I"],["Baño coloide","I"],["Benzoato de bencilo","I"],["Betametasona","I"],["Clioquinol","I"],["Fluocinolona","I"],["Hidroquinona","I"],["Isoconazol","I"],["Miconazol","I"],["Óxido de zinc","I"],["Permetrina","I"],["Sulfadiazina de plata","I"]]],
+["Grupo 5 · Endocrinología y Metabolismo",[["Atorvastatina","I"],["Bezafibrato","I"],["Calcio","C"],["Dapagliflozina","C"],["Empagliflozina","C"],["Ezetimiba","C"],["Ezetimiba-simvastatina","C"],["Glibenclamida","I"],["Glimepirida","C"],["Insulina humana","C"],["Levotiroxina","C"],["Linagliptina","I"],["Metformina","I"],["Pravastatina","I"],["Saxagliptina","C"],["Semaglutida","C"],["Sitagliptina","C"],["Rosuvastatina","C"]]],
+["Grupo 6 · Enfermedades Infecciosas y Parasitarias",[["Albendazol","I"],["Amoxicilina","I"],["Amoxicilina-ácido clavulánico","C"],["Ampicilina","I"],["Bencilpenicilina procaínica","I"],["Bencilpenicilina procaínica con bencilpenicilina cristalina","I"],["Ciprofloxacino","C"],["Dicloxacilina","E"],["Doxiciclina","E"],["Eritromicina","I"],["Fosfomicina","C"],["Levofloxacino","C"],["Metronidazol","I"],["Nistatina","I"],["Nitrofurantoína","I"],["Trimetoprima-sulfametoxazol","E"]]],
+["Grupo 7 · Enfermedades Inmunoalérgicas",[["Clorfenamina","E"],["Loratadina","I"]]],
+["Grupo 8 · Gastroenterología",[["Aluminio","I"],["Aluminio y magnesio","I"],["Bismuto","I"],["Butilhioscina o hioscina","I"],["Butilhioscina-metamizol","I"],["Lactulosa","I"],["Loperamida","I"],["Magnesio","I"],["Metoclopramida","I"],["Misoprostol","I"],["Pantoprazol o rabeprazol u omeprazol","I"],["Plantago ovata-senósidos A y B","I"],["Plantago psyllium","I"],["Polietilenglicol","I"],["Senósidos A-B","I"]]],
+["Grupo 9 · Gineco-obstetricia",[["Estrógenos conjugados","I"],["Metronidazol","I"],["Mifepristona","I"],["Nistatina","I"],["Nitrofural","E"]]],
+["Grupo 10 · Hematología",[["Clopidogrel","C"],["Enoxaparina","C"],["Fitomenadiona","I"],["Fumarato ferroso","I"],["Sulfato ferroso","I"]]],
+["Grupo 11 · Intoxicaciones",[["Carbón activado","I"]]],
+["Grupo 12 · Nefrología y Urología",[["Clortalidona","C"],["Espironolactona","C"],["Fenazopiridina","C"],["Furosemida","C"],["Hidroclorotiazida","I"]]],
+["Grupo 13 · Neumología",[["Ambroxol","I"],["Beclometasona, dipropionato de","E"],["Benzonatato","I"],["Bromhexina","I"],["Dextrometorfano","I"],["Salbutamol","E"]]],
+["Grupo 14 · Neurología",[["Ácido valproico","C"],["Carbamazepina","C"],["Fenitoína","C"],["Valproato de magnesio","C"]]],
+["Grupo 15 · Oftalmología",[["Cloranfenicol oftálmico","I"],["Cloranfenicol-sulfacetamida sódica","E"],["Eritromicina","I"],["Hipromelosa","I"],["Lanolina y aceite mineral","I"],["Neomicina, polimixina B y gramicidina","E"]]],
+["Grupo 16 · Oncología",[["No aplica","NO"]]],
+["Grupo 17 · Otorrinolaringología",[["Clorfenamina compuesta","I"],["Difenidol","I"],["Dimenhidrinato","I"]]],
+["Grupo 18 · Planificación Familiar",[["Desogestrel y etinilestradiol","I"],["Levonorgestrel","I"],["Noretisterona y estradiol","I"],["Noretisterona y etinilestradiol","I"]]],
+["Grupo 19 · Psiquiatría",[["No aplica","NO"]]],
+["Grupo 20 · Reumatología y Traumatología",[["Alopurinol","E"],["Betametasona acetato y betametasona fosfato disódico","I"],["Dexametasona","I"],["Diclofenaco","I"],["Ketoprofeno","E"],["Meloxicam","E"],["Naproxeno","I"],["Piroxicam","E"],["Sulindaco","E"]]],
+["Grupo 21 · Soluciones Electrolíticas y Sustitutos del Plasma",[["Electrolitos orales","I"]]],
+["Grupo 22 · Vacunas, toxoides, inmunoglobulinas y antitoxinas",[["Según el Programa de Vacunación Universal y disposiciones oficiales","NO"]]],
+["Categoría VI · Nutriología",[["Ácido fólico","I"],["Ácido ascórbico","I"],["Caseinato de calcio","I"],["Complejo B","I"],["Multivitaminas y minerales","I"],["Piridoxina","I"],["Vitamina E","I"],["Vitaminas A, C y D","I"]]]
+];
+var MODLABEL={I:["I · Autónoma","i"],C:["C · Colaborativa","c"],E:["C, ERA/EPA","e"],NO:["No aplica","no"]};
+var medGroupSel=$("#medGroup");
+DOF.forEach(function(g){var o=document.createElement("option");o.value=g[0];o.textContent=g[0];medGroupSel.appendChild(o);});
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+function renderMeds(){
+ var q=norm($("#medSearch").value.trim()),g=medGroupSel.value,m=$("#medMode").value,out=[],total=0;
+ DOF.forEach(function(gr){if(g&&gr[0]!==g)return;gr[1].forEach(function(med){
+   if(m&&med[1]!==m)return;if(q&&norm(med[0]).indexOf(q)<0)return;total++;
+   out.push('<div class="med"><div><b>'+med[0]+'</b><div class="g">'+gr[0]+'</div></div><span class="chip '+MODLABEL[med[1]][1]+'">'+MODLABEL[med[1]][0]+'</span></div>');
+ });});
+ $("#medList").innerHTML=out.length?out.join(""):'<div class="card">Sin resultados con ese filtro. Revisa la ortografía o limpia los filtros.</div>';
+ $("#medCount").textContent=total+" medicamento(s) en la lista con el filtro actual.";
+}
+["medSearch","medGroup","medMode"].forEach(function(id){$("#"+id).addEventListener("input",renderMeds);$("#"+id).addEventListener("change",renderMeds);});
+renderMeds();
+/* Calculadoras */
+function num(id){return parseFloat($("#"+id).value)}
+function show(id,html){var e=$("#"+id);e.innerHTML=html;e.classList.add("show");}
+$("#cBtn").addEventListener("click",function(){
+ var peso=num("cPeso"),mgkg=num("cMgKg"),conc=num("cConc");
+ if(!(peso>0&&mgkg>0&&conc>0)){show("cOut","Revisa los valores: peso, dosis y concentración deben ser mayores que cero.");return;}
+ var mg=peso*mgkg,ml=mg/conc;
+ show("cOut","<b>Paso 1 · Dosis total:</b> "+peso+" kg × "+mgkg+" mg/kg = <b>"+mg.toFixed(2)+" mg</b>.<br><b>Paso 2 · Volumen:</b> "+mg.toFixed(2)+" mg ÷ "+conc+" mg/mL = <b>"+ml.toFixed(2)+" mL</b>.<br><b>Paso 3 · Verificación:</b> "+ml.toFixed(2)+" mL × "+conc+" mg/mL = "+(ml*conc).toFixed(2)+" mg ✓. ¿El volumen es plausible para la vía y la edad? Si no, revisa unidades y decimal antes de preparar. <i>Ejemplo educativo: verifica la dosis real en CNIS/GPC.</i>");
+});
+$("#gBtn").addEventListener("click",function(){
+ var vol=num("gVol"),h=num("gHoras"),f=parseFloat($("#gFactor").value);
+ if(!(vol>0&&h>0)){show("gOut","Revisa volumen y tiempo: deben ser mayores que cero.");return;}
+ var gotas=(vol*f)/(h*60),mlh=vol/h;
+ show("gOut","<b>Goteo:</b> ("+vol+" mL × "+f+" gotas/mL) ÷ ("+h+" h × 60 min) = <b>"+gotas.toFixed(1)+" gotas/min</b> (≈ "+Math.round(gotas)+" gotas/min).<br><b>Equivalente:</b> "+mlh.toFixed(1)+" mL/h. Verifica el factor impreso en el equipo y revalora al paciente, no solo el número.");
+});
+$("#dBtn").addEventListener("click",function(){
+ var t=num("dTabs"),v=num("dVeces"),d=num("dDias"),caja=num("dCaja");
+ if(!(t>0&&v>0&&d>0&&caja>0)){show("dOut","Revisa los valores: todos deben ser mayores que cero.");return;}
+ var total=t*v*d,cajas=Math.ceil(total/caja);
+ show("dOut","<b>Total del tratamiento:</b> "+t+" × "+v+" tomas/día × "+d+" días = <b>"+total+" tabletas</b>.<br><b>A surtir:</b> "+cajas+" caja(s) de "+caja+" tabletas ("+(cajas*caja)+" tabletas; sobran "+(cajas*caja-total)+"). En la receta anota cantidad de presentaciones, forma, vía, concentración y contenido.");
+});
+/* Validador de receta */
+$("#rBtn").addEventListener("click",function(){
+ var faltan=[];
+ function req(id,nombre){if(!$("#"+id).value.trim())faltan.push(nombre);}
+ req("rPresc","nombre de quien prescribe");req("rCed","cédula o autorización provisional");req("rInst","profesión e institución de estudios");
+ req("rDom","domicilio completo del establecimiento");req("rFecha","fecha de emisión y vigencia");
+ if(!$("#rMod").value)faltan.push("modalidad de prescripción (I o C)");
+ if($("#rMod").value==="C"&&!$("#rColab").value.trim())faltan.push("en modalidad C: nombre, cédula y fecha del profesional que prescribió/autorizó inicialmente");
+ req("rPac","nombre completo del paciente");req("rPacDatos","fecha de nacimiento, edad y peso del paciente");
+ req("rMed","denominación genérica");req("rClave","clave CNIS");req("rPres","cantidad de presentaciones, forma farmacéutica, vía, concentración y contenido");
+ req("rDosis","dosis, frecuencia y duración del tratamiento");
+ if($("#rFirma").value!=="si")faltan.push("firma autógrafa o electrónica validable");
+ if(faltan.length){show("rOut","<b>Todavía no se puede entregar.</b> Faltan "+faltan.length+" dato(s):<br>• "+faltan.join("<br>• ")+"<br>Además recuerda: sin tachaduras ni enmendaduras, y nunca en papel reutilizado con información que cause errores.");}
+ else{show("rOut","<b>Receta completa según el numeral DÉCIMO PRIMERO.</b> Antes de entregarla: verifica que la modalidad coincida con la lista del DOF, que la dosis sea correcta para ese paciente (peso, edad, función renal/hepática, alergias), regístrala en el expediente y educa al paciente con teach-back.");}
+});
+</script>
+<script>
+"use strict";
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+/* Banco: [tema, pregunta, opciones, índice correcto, explicación] */
+var QUIZ=[
+["Antecedentes","Una compañera dice: «Desde 2025 enfermería ya puede recetar en cualquier consultorio». ¿Qué le corriges?",["Nada, es correcto desde octubre de 2025","La facultad existe desde 2012 en la LGS, pero el Acuerdo 2025 la limita a atención primaria del Sistema Nacional de Salud, con lista CNIS y modalidad por fármaco","Solo puede recetar en hospitales de segundo nivel","Puede recetar si tiene maestría, donde sea"],1,"El art. 28 Bis existe desde 2012; el Acuerdo del DOF 21/oct/2025 ordena el cómo: establecimientos del Sistema Nacional de Salud con atención primaria (incluye brigadas y unidades móviles), medicamentos del CNIS en la lista y modalidad I/C/ERA-EPA. No es facultad para consulta privada."],
+["Antecedentes","¿Qué pasó con el acuerdo de lineamientos de 2017?",["Sigue vigente junto con el de 2025","Quedó sin efectos al entrar en vigor el Acuerdo publicado el 21/oct/2025","Solo aplica en Aguascalientes","Se convirtió en NOM"],1,"El transitorio segundo del Acuerdo 2025 deja sin efectos el acuerdo del 8/mar/2017. Citar el de 2017 como vigente es un error frecuente."],
+["Marco normativo","Eres pasante de Enfermería en servicio social y llega una persona que necesita continuidad de su tratamiento. Hay un médico en la unidad que puede valorarla. ¿Qué procede según el numeral DÉCIMO?",["Prescribes tú en modalidad I porque el fármaco está en la lista","No prescribes tú: la facultad del pasante aplica cuando no hay médico/homeópata/dentista/licenciado en Enfermería que pueda valorar y prescribir, y para dar continuidad","Prescribes si el paciente lo pide","Prescribes solo si es fin de semana"],1,"Para pasantes, el Acuerdo pone dos condiciones: ausencia de quien pueda valorar/diagnosticar/prescribir y continuidad de tratamiento previo, en modalidades I y C dentro de su establecimiento de servicio social."],
+["Marco normativo","Un paciente necesita un medicamento del Grupo 19 Psiquiatría y te pide que se lo recetes «porque ya lo toma». ¿Qué haces?",["Lo prescribes en modalidad C","Lo prescribes si es continuidad","No procede: Psiquiatría está marcado «No aplica» para prescripción de enfermería; valoras, das contención y refieres por la ruta institucional","Lo compras tú y se lo das"],2,"Anestesia (2), Oncología (16) y Psiquiatría (19) están excluidos. La continuidad no habilita un grupo excluido; corresponde referir y asegurar que no se interrumpa su atención."],
+["CNIS y modalidades","En tu centro de salud valoras a una adulta con hipertensión ya diagnosticada y plan médico previo; toca ajustar/gestionar amlodipino. ¿Modalidad?",["I autónoma, porque es un fármaco común","C colaborativa: amlodipino está marcado C en el Grupo 3","ERA/EPA obligatoria","No aplica"],1,"Amlodipino es C en la tabla del DOF. En colaborativa gestionas el tratamiento sobre diagnóstico/plan previo acordado con medicina; en la receta anotas los datos del profesional que autorizó y la fecha."],
+["CNIS y modalidades","¿Cuál de estos fármacos NO puedes iniciar de forma autónoma siendo licenciada sin rol ampliado?",["Paracetamol","Metformina","Salbutamol","Loratadina"],2,"Salbutamol está marcado «C, ERA/EPA»: autónomo solo para Rol Ampliado/Práctica Avanzada; para el resto, colaborativa. Paracetamol, metformina y loratadina son I."],
+["Farmacología clínica","Una persona con desnutrición e hipoalbuminemia recibe un fármaco muy unido a proteínas plasmáticas. ¿Qué riesgo farmacocinético vigilas?",["Menor absorción oral siempre","Mayor fracción libre activa y posible toxicidad con la dosis habitual","Excreción renal más rápida","Que no llegue a los tejidos"],1,"Solo la fracción libre actúa. Con menos albúmina hay menos unión y más fármaco libre: el mismo miligramaje puede pegar más fuerte. Es distribución, la D de ADME."],
+["Farmacología clínica","Un fármaco tiene vida media de 6 horas. ¿Cuánto tarda aproximadamente en eliminarse casi por completo tras suspenderlo?",["6 horas","12 horas","24 a 30 horas (4–5 vidas medias)","Una semana siempre"],2,"Cada vida media reduce la concentración a la mitad; tras 4–5 vidas medias queda una fracción mínima. 6 h × 4–5 = 24–30 h."],
+["Cálculo de dosis","Ejemplo educativo: dosis indicada 15 mg/kg, niño de 12 kg, suspensión de 50 mg/mL. ¿Cuántos mL corresponden?",["1.8 mL","3.6 mL","0.36 mL","18 mL"],1,"15 × 12 = 180 mg; 180 ÷ 50 = 3.6 mL. Verifica: 3.6 × 50 = 180 mg ✓. Y siempre con jeringa oral en mL, no cucharadas."],
+["Cálculo de dosis","Infusión de 1,000 mL en 10 horas con equipo de 20 gotas/mL. ¿Goteo?",["17 gotas/min","33 gotas/min","50 gotas/min","100 gotas/min"],1,"(1,000 × 20) ÷ (10 × 60) = 20,000 ÷ 600 ≈ 33 gotas/min, equivalente a 100 mL/h. Confundir mL/h con gotas/min es un error clásico."],
+["Prescripción razonada","Según el proceso OMS, ¿qué va ANTES de elegir el medicamento?",["Escribir la receta","Definir el problema y especificar el objetivo terapéutico","Informar al paciente","Supervisar el tratamiento"],1,"Pasos 1 y 2: definir el problema y el objetivo. Elegir fármaco sin objetivo claro lleva a recetar «lo de siempre» aunque no sea lo que esta persona necesita."],
+["Prescripción razonada","Tu receta en modalidad C trae todo, menos los datos del profesional que autorizó inicialmente. ¿Se puede entregar así?",["Sí, si el fármaco es conocido","No: en modalidad C la receta debe indicar nombre y cédula de ese profesional y la fecha","Sí, si firmas tú","Solo si es continuidad"],1,"El numeral DÉCIMO PRIMERO lo exige expresamente para la modalidad colaborativa. Sin ese dato, la receta está incompleta."],
+["Grupos terapéuticos","Adulto con resfriado común, sin datos de alarma, te pide «un antibiótico fuerte, ciprofloxacino». ¿Respuesta correcta?",["Prescribir ciprofloxacino en modalidad I","Explicar que el resfriado suele ser viral, dar manejo sintomático según valoración/GPC y señales de alarma; además ciprofloxacino es modalidad C, no I","Dar amoxicilina por si acaso","Negarte sin explicar nada"],1,"Antibiótico sin indicación alimenta resistencia y expone a RAM. Ciprofloxacino además es C. Educar y acordar cuándo regresar también es tratar."],
+["Grupos terapéuticos","Persona con diabetes en metformina (I) que además se automedica ibuprofeno diario y tiene presión alta con enalapril. ¿Tu prioridad?",["Agregar otro analgésico","Conciliar la lista completa y valorar riesgo renal, presión arterial e interacciones; educar y acordar plan seguro","Suspender la metformina sin valorar","No es asunto de enfermería"],1,"AINE + IECA + posible daño renal es una combinación a vigilar. La conciliación de medicamentos detecta el problema antes de que sea una RAM."],
+["Poblaciones especiales","Mujer en edad fértil con hipertensión: antes de prescribir enalapril (modalidad I), ¿qué verificas sí o sí?",["Su grupo sanguíneo","Posibilidad de embarazo: los IECA están contraindicados en embarazo por daño fetal","Si toma café","Su talla de calzado"],1,"Que el fármaco sea modalidad I no lo hace seguro para todas. En embarazo hipertensivo se usan opciones de protocolos como metildopa o labetalol, con valoración y referencia según el caso."],
+["Poblaciones especiales","Adulto mayor con 9 medicamentos, mareo y una caída reciente. ¿Qué PRM sospechas primero?",["Falta de vitaminas","Polifarmacia con posible efecto adverso o interacción (hipotensión, sedación) que exige revisión completa de la lista","Que necesita un décimo medicamento","Deshidratación leve sin importancia"],1,"En adulto mayor, mareo + caída + polifarmacia obliga a conciliar, revisar indicaciones y efectos que se suman, y colaborar/referir para deprescribir lo que ya no aporta."],
+["Farmacovigilancia","Sospechas que un fármaco causó una reacción grave, pero no estás segura de la causalidad. ¿Qué haces?",["Esperas a estar segura para notificar","Notificas la sospecha (SRAM) por la ruta institucional sin esperar certeza; en el Sistema Nacional de Salud, grave = máximo 7 días naturales","Lo comentas solo con tu compañera","Suspendes todos los tratamientos del paciente sin valorar"],1,"Se notifica la sospecha, no la certeza. NOM-220-SSA1-2016 (mod. 2020): grave 7 días naturales, no grave 90 días, para el Sistema Nacional de Salud."],
+["Farmacovigilancia","Tras una jornada de vacunación aparecen dos casos graves semejantes, misma vacuna y mismo lote, en la misma unidad. ¿Plazo?",["90 días","30 días","De inmediato, sin exceder 48 horas","Al cierre del mes"],2,"Dos o más casos graves semejantes en el mismo lugar con el mismo medicamento/vacuna y lote se notifican de inmediato, máximo 48 horas. El ESAVI grave también es inmediato ≤48 h."],
+["Adherencia","Paciente con hipertensión dice: «Ya me siento bien, dejé la pastilla». ¿Mejor abordaje?",["Regañarlo por irresponsable","Explorar sin juicio qué pasó, explicar que la hipertensión suele no dar síntomas y acordar un plan realista con seguimiento","Duplicar la dosis para compensar","Darle de alta del programa"],1,"Sentirse bien no equivale a presión controlada. La entrevista sin juicio descubre la barrera real y permite acordar solución y teach-back."],
+["Adherencia","¿Para qué sirve el teach-back al educar sobre un medicamento?",["Para examinar al paciente","Para verificar que tu explicación fue clara: la persona repite con sus palabras cómo lo tomará y qué vigilará","Para llenar un formato","Para ahorrar tiempo"],1,"Si no puede repetirlo, falló la explicación, no el paciente. Es una de las barreras más simples contra errores en casa."],
+["CNIS y modalidades","Insulina humana en el Grupo 5 está marcada como:",["I autónoma","C colaborativa","No aplica","Solo ERA/EPA"],1,"Insulina humana es C: se gestiona en colaboración sobre diagnóstico/plan previo. Tu papel en educación, técnica, hipoglucemia y seguimiento sigue siendo central."],
+["Farmacología clínica","¿Qué significa que un fármaco tenga índice terapéutico estrecho?",["Que es muy barato","Que la distancia entre dosis eficaz y tóxica es pequeña: poco margen de error, exige precisión y monitoreo","Que solo sirve para una enfermedad","Que no tiene efectos adversos"],1,"Ejemplo de la lista: fenitoína (C). Dosis, interacciones y niveles importan mucho; por eso no es de inicio autónomo."],
+["Cálculo de dosis","Te piden 0.5 g y la tableta es de 250 mg. ¿Cuántas tabletas?",["Media","1","2","20"],2,"0.5 g = 500 mg; 500 ÷ 250 = 2 tabletas. Igualar unidades antes de operar evita el error de 10 o 1,000 veces."],
+["Marco normativo","¿Cuál es una condición indispensable para prescribir según el numeral QUINTO?",["Tener consultorio propio","Cédula profesional o autorización provisional de pasante, y prescribir solo en atención primaria del Sistema Nacional de Salud con receta institucional","Tener 10 años de experiencia","Ser ERA/EPA"],1,"ERA/EPA es para ciertos fármacos en autónoma, no requisito general. Lo indispensable: cédula/autorización, escenario de atención primaria pública, lista CNIS y formato institucional."],
+["Grupos terapéuticos","¿Cuál grupo está excluido de la prescripción de enfermería?",["Grupo 1 Analgesia","Grupo 8 Gastroenterología","Grupo 16 Oncología","Grupo 18 Planificación Familiar"],2,"Oncología (16), Anestesia (2) y Psiquiatría (19): «No aplica»."],
+["Farmacovigilancia","El PROY-NOM-220-SSA1-2024 es:",["La norma vigente desde 2024","Un proyecto: la vigente es la NOM-220-SSA1-2016 con su modificación de 2020","Una guía de la OMS","Solo para hospitales privados"],1,"Proyecto no es norma. Mientras no se publique como NOM definitiva, obliga la de 2016 modificada en 2020."],
+["Prescripción razonada","Al elegir entre dos tratamientos eficaces, la OMS pide comparar:",["Solo el precio","Eficacia, seguridad, conveniencia y costo, y comprobar que sea adecuado para esta persona","La marca más conocida","Lo que haya en la farmacia de enfrente"],1,"Es el paso 3 del proceso razonado. Conveniencia incluye si la persona realmente podrá seguirlo."],
+["Poblaciones especiales","Niño de 4 años con fiebre por cuadro viral: ¿qué analgésico evitas por riesgo de síndrome de Reye?",["Paracetamol","Ácido acetilsalicílico","Ibuprofeno","Electrolitos orales"],1,"AAS en niños/adolescentes con infección viral se asocia a síndrome de Reye. Paracetamol/ibuprofeno según peso, valoración y GPC."],
+["Adherencia","En la conciliación de medicamentos comparas:",["Solo lo que dice el expediente","Expediente vs. lo que realmente toma (incluye automedicación y herbolaria) vs. lo que prescribirás hoy","La receta anterior con la farmacia","Nada, si el paciente se ve bien"],1,"Ahí aparecen duplicidades, omisiones e interacciones. Pedir las cajas o foto de ellas hace la lista confiable."],
+["Antecedentes","El CNIS sustituyó a:",["La Ley General de Salud","El Cuadro Básico y el Catálogo de Insumos del Sector Salud","Las Guías de Práctica Clínica","La NOM-220"],1,"Reforma de 2019 a la LGS y emisión del CNIS en 2020. Por eso hoy la receta lleva clave CNIS."]
+];
+function renderQuestion(container,q,idx){
+ var d=document.createElement("div");d.className="card";
+ d.innerHTML="<div class='small'>"+q[0]+"</div><p><b>"+q[1]+"</b></p>";
+ var fb=document.createElement("div");fb.className="feedback";
+ q[2].forEach(function(op,i){
+  var b=document.createElement("button");b.className="opt";b.textContent=op;
+  b.addEventListener("click",function(){
+   if(d.dataset.done)return;d.dataset.done="1";
+   var ok=i===q[3];b.classList.add(ok?"good":"bad");
+   if(!ok)d.querySelectorAll(".opt")[q[3]].classList.add("good");
+   fb.innerHTML=(ok?"<b>Correcto.</b> ":"<b>No exactamente.</b> ")+q[4];fb.classList.add("show");
+   if(container.id==="quizBox"){quizAnswered++;if(ok)quizRight++;updateQuizScore();}
+  });
+  d.appendChild(b);
+ });
+ d.appendChild(fb);container.appendChild(d);
+}
+/* Preguntas dentro de módulos */
+$$(".quizbox").forEach(function(box){
+ var h=document.createElement("h3");h.textContent="Ponte a prueba";box.appendChild(h);
+ box.dataset.q.split(",").forEach(function(n){renderQuestion(box,QUIZ[parseInt(n,10)],parseInt(n,10));});
+});
+/* Banco completo */
+var quizAnswered=0,quizRight=0,quizTotal=0;
+var topics=[];QUIZ.forEach(function(q){if(topics.indexOf(q[0])<0)topics.push(q[0]);});
+topics.forEach(function(t){var o=document.createElement("option");o.value=t;o.textContent=t;$("#quizTopic").appendChild(o);});
+function updateQuizScore(){$("#quizScore").textContent="Respondidas: "+quizAnswered+" de "+quizTotal+" · Aciertos: "+quizRight+(quizAnswered?" ("+Math.round(quizRight/quizAnswered*100)+"%)":"");}
+$("#quizStart").addEventListener("click",function(){
+ var t=$("#quizTopic").value,box=$("#quizBox");box.innerHTML="";quizAnswered=0;quizRight=0;
+ var list=QUIZ.filter(function(q){return !t||q[0]===t;});quizTotal=list.length;
+ list.forEach(function(q){renderQuestion(box,q,0);});updateQuizScore();
+});
+/* Casos integradores */
+var CASES=[
+["Brigada en comunidad alejada. Licenciada en Enfermería valora a un adulto con dolor lumbar mecánico, sin datos de alarma, sin alergias, presión normal. Piensa en paracetamol e ibuprofeno por pocos días con educación postural.",["I · Autónoma","C · Colaborativa","No procede","Referir de urgencia"],0,"Analgesia básica es modalidad I y el escenario (brigada, atención primaria pública) es el previsto. Valoración completa, objetivo claro, duración corta, señales de alarma y registro."],
+["Centro de salud. Persona con diabetes tipo 2 ya diagnosticada, en plan médico, que necesita continuidad y ajuste de insulina humana según el plan acordado. Eres licenciada sin rol ampliado.",["I · Autónoma","C · Colaborativa","No procede","Referir de urgencia"],1,"Insulina humana es C. Gestionas en colaboración sobre diagnóstico/plan previo y anotas en la receta los datos del profesional que autorizó."],
+["Consulta privada de una licenciada en Enfermería: quiere recetar metformina (I) a su paciente particular usando el Acuerdo 2025.",["I · Autónoma","C · Colaborativa","No procede bajo este Acuerdo","Referir de urgencia"],2,"El Acuerdo solo aplica en establecimientos del Sistema Nacional de Salud con atención primaria. La modalidad I no convierte la consulta privada en escenario autorizado."],
+["Adulto con dolor torácico opresivo, sudoración y disnea en la sala de espera del centro de salud.",["I · Autónoma con AAS y a casa","C · Colaborativa y cita en una semana","No procede prescribir y esperar","Atención inmediata y referencia urgente según protocolo"],3,"Datos de alarma cardiaca: no es momento de prescribir y observar. Activa la ruta de urgencia de tu unidad."],
+["Pasante en servicio social, sin médico ni licenciada en Enfermería en la unidad esa mañana. Llega una persona hipertensa conocida a continuidad de enalapril ya prescrito y registrado.",["Puede prescribir en I/C para continuidad bajo las condiciones del numeral DÉCIMO","Nunca puede prescribir nada","Puede iniciar cualquier fármaco nuevo","Solo puede venderle el medicamento"],0,"Es justo el supuesto del pasante: ausencia de quien pueda valorar/prescribir y continuidad de tratamiento previo, en su establecimiento de servicio social."],
+["Persona con epilepsia en carbamazepina, estable, con plan médico, viene por continuidad. Eres licenciada sin rol ampliado.",["I · Autónoma","C · Colaborativa","No aplica, es Psiquiatría","Suspender el fármaco"],1,"Carbamazepina es Grupo 14 Neurología, modalidad C. No es Psiquiatría (excluido); es continuidad colaborativa con vigilancia de interacciones y efectos."],
+["Niña de 3 años, 14 kg, diarrea aguda sin sangre, mucosas húmedas, activa. Madre pide «algo para parar la diarrea».",["Loperamida en I y a casa","Electrolitos orales (I), educación en hidratación y señales de alarma, revaloración acordada","Ciprofloxacino en I","Nada, ni líquidos"],1,"Lo primero es hidratación. Electrolitos orales son I (Grupo 21). La loperamida no sustituye líquidos y en niños pequeños exige mucho criterio/GPC; ciprofloxacino además es C y no está indicado así."],
+["Mujer embarazada de 30 semanas con presión 150/100 repetida y dolor de cabeza. Piensa prescribir enalapril porque es modalidad I.",["I · Autónoma con enalapril","No: IECA contraindicado en embarazo; valoración inmediata y referencia según protocolo de preeclampsia","C · Colaborativa con enalapril","Dar paracetamol y citar en un mes"],1,"Modalidad I no significa seguro en embarazo. Hipertensión en embarazo con síntomas es urgencia obstétrica: valora y refiere ya."],
+["Adulto mayor con insomnio pide que le recetes «algo para dormir» de Psiquiatría porque su vecina toma uno.",["I · Autónoma","C · Colaborativa","No procede: Grupo 19 Psiquiatría no aplica; valora causas, higiene del sueño, revisión de fármacos y refiere si hace falta","Compartir el de la vecina"],2,"Grupo excluido y, además, sedantes en adulto mayor = caídas y confusión. Tu intervención es valorar, educar y referir."],
+["Persona con asma conocida, plan médico previo, necesita continuidad de salbutamol. Eres licenciada sin ERA/EPA y hay colaboración con medicina.",["I · Autónoma","C · Colaborativa (salbutamol es C, ERA/EPA)","No aplica","Solo si compras el inhalador"],1,"Salbutamol autónomo solo para ERA/EPA; para ti va en colaborativa. Aprovecha para revisar técnica inhalatoria y plan de acción."]
+];
+var caseBox=$("#caseBox");
+CASES.forEach(function(c,i){
+ var wrap=document.createElement("div");
+ renderQuestion(wrap,["Caso "+(i+1)+" de "+CASES.length,c[0],c[1],c[2],c[3]],i);
+ caseBox.appendChild(wrap);
+});
+/* Flashcards */
+var FLASH=[
+["Modalidades","¿Qué significa modalidad I?","Inicial o autónoma: valoras, diagnosticas el problema, planeas y prescribes sin intervención del médico, solo fármacos marcados I."],
+["Modalidades","¿Qué significa modalidad C?","Colaborativa: con medicina, con o sin presencia en el lugar, sobre diagnóstico/plan previo. Gestionas el tratamiento; en la receta van los datos de quien autorizó."],
+["Modalidades","¿Quién es ERA?","Enfermería de Rol Ampliado: licenciatura + ≥3 años de experiencia + capacitación clínica y comunitaria específica acreditada, en primer nivel."],
+["Modalidades","¿Quién es EPA?","Enfermería de Práctica Avanzada: formación mínima de maestría de práctica avanzada y competencias avanzadas para decisiones complejas."],
+["Normativa","¿Dónde puedes prescribir según el Acuerdo 2025?","Solo en establecimientos del Sistema Nacional de Salud con atención primaria: centros de salud, unidades móviles, brigadas, programas sociales/comunitarios."],
+["Normativa","Condiciones del pasante para prescribir","Modalidades I y C, en su establecimiento de servicio social, cuando no haya médico/homeópata/dentista/licenciado en Enfermería que pueda valorar y prescribir, y para continuidad."],
+["Normativa","Grupos que no aplican","Grupo 2 Anestesia, Grupo 16 Oncología y Grupo 19 Psiquiatría."],
+["Normativa","¿Qué es el CNIS?","Compendio Nacional de Insumos para la Salud: agrupa, caracteriza y codifica los insumos a los que se ajustan las instituciones públicas. Sustituyó al Cuadro Básico/Catálogo."],
+["Farmacología","ADME","Absorción, Distribución, Metabolismo, Excreción: lo que el cuerpo le hace al fármaco."],
+["Farmacología","Vida media","Tiempo en que la concentración plasmática cae a la mitad. Eliminación casi completa: 4–5 vidas medias."],
+["Farmacología","Índice terapéutico estrecho","Poca distancia entre dosis eficaz y tóxica: precisión y monitoreo. Ej. fenitoína (C)."],
+["Farmacología","Agonista vs antagonista","Agonista activa el receptor; antagonista lo bloquea."],
+["Seguridad","SRAM","Sospecha de reacción adversa a medicamento. Se notifica la sospecha, sin esperar certeza."],
+["Seguridad","Plazos NOM-220 en el Sistema Nacional de Salud","Grave: 7 días naturales. No grave: 90 días. ESAVI grave: inmediato ≤48 h. Dos casos graves semejantes mismo lote/lugar: inmediato ≤48 h."],
+["Seguridad","PRM","Problema relacionado con la medicación: cualquier situación que causa o puede causar un resultado negativo asociado al uso de medicamentos."],
+["Prescripción razonada","Los 6 pasos OMS","1 Definir problema · 2 Objetivo terapéutico · 3 Elegir/comprobar (eficacia, seguridad, conveniencia, costo) · 4 Iniciar/receta · 5 Informar · 6 Supervisar."],
+["Prescripción razonada","Datos del paciente en la receta","Nombre completo, fecha de nacimiento, peso y edad."],
+["Prescripción razonada","Datos de la prescripción en la receta","Fecha y vigencia, modalidad (y datos del autorizante si es C), denominación genérica, clave CNIS, cantidad/forma/vía/concentración/contenido, dosis/frecuencia/duración."],
+["Grupos","Analgesia básica (I)","Paracetamol, ibuprofeno, metamizol, ácido acetilsalicílico."],
+["Grupos","Diabetes: I vs C","I: metformina, glibenclamida, linagliptina. C: insulina humana, semaglutida, dapagliflozina."],
+["Grupos","Neurología en la lista","Ácido valproico, carbamazepina, fenitoína, valproato de magnesio: todo C."],
+["Adherencia","Teach-back","La persona repite con sus palabras cómo tomará el fármaco y qué vigilará. Si no puede, tu explicación necesita ajuste."],
+["Adherencia","Conciliación de medicamentos","Comparar expediente vs. lo que realmente toma vs. lo que prescribirás hoy; resolver duplicidades, omisiones e interacciones."],
+["Poblaciones","IECA/ARA-II en embarazo","Contraindicados por daño fetal. Pregunta por embarazo posible antes de prescribirlos."]
+];
+var flashList=FLASH.slice(),flashIdx=0,flashFlip=false,flashKnown={},flashReview={};
+var ft=[];FLASH.forEach(function(f){if(ft.indexOf(f[0])<0)ft.push(f[0]);});
+ft.forEach(function(t){var o=document.createElement("option");o.value=t;o.textContent=t;$("#flashTopic").appendChild(o);});
+function renderFlash(){
+ if(!flashList.length){$("#flashCard").textContent="Sin tarjetas con ese filtro.";$("#flashCount").textContent="";return;}
+ var f=flashList[flashIdx];
+ $("#flashCard").innerHTML="<div><div class='small'>"+f[0]+" · toca para voltear</div>"+(flashFlip?f[2]:f[1])+"</div>";
+ $("#flashCount").textContent="Tarjeta "+(flashIdx+1)+" de "+flashList.length;
+ $("#flashScore").textContent="En esta sesión: "+Object.keys(flashKnown).length+" sabidas · "+Object.keys(flashReview).length+" por repasar.";
+}
+function flashFilter(){var t=$("#flashTopic").value;flashList=FLASH.filter(function(f){return !t||f[0]===t;});flashIdx=0;flashFlip=false;renderFlash();}
+$("#flashTopic").addEventListener("change",flashFilter);
+$("#flashShuffle").addEventListener("click",function(){for(var i=flashList.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=flashList[i];flashList[i]=flashList[j];flashList[j]=tmp;}flashIdx=0;flashFlip=false;renderFlash();});
+$("#flashCard").addEventListener("click",function(){flashFlip=!flashFlip;renderFlash();});
+$("#flashCard").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();flashFlip=!flashFlip;renderFlash();}});
+$("#flashNext").addEventListener("click",function(){if(flashList.length){flashIdx=(flashIdx+1)%flashList.length;flashFlip=false;renderFlash();}});
+$("#flashPrev").addEventListener("click",function(){if(flashList.length){flashIdx=(flashIdx-1+flashList.length)%flashList.length;flashFlip=false;renderFlash();}});
+$("#flashKnow").addEventListener("click",function(){if(flashList.length){flashKnown[flashList[flashIdx][1]]=1;delete flashReview[flashList[flashIdx][1]];flashIdx=(flashIdx+1)%flashList.length;flashFlip=false;renderFlash();}});
+$("#flashDont").addEventListener("click",function(){if(flashList.length){flashReview[flashList[flashIdx][1]]=1;delete flashKnown[flashList[flashIdx][1]];flashIdx=(flashIdx+1)%flashList.length;flashFlip=false;renderFlash();}});
+renderFlash();
+/* Glosario */
+var GLOSS=[
+["Adherencia terapéutica","Grado en que la conducta de la persona (tomar medicamentos, seguir dieta, acudir a citas) coincide con lo acordado con el equipo de salud. No es obediencia ciega: es acuerdo informado."],
+["Atención primaria de salud","Servicios para proteger, promover y restaurar la salud en establecimientos ambulatorios del Sistema Nacional de Salud, comunidad y atención domiciliaria. Es el escenario de la prescripción de enfermería."],
+["Clave CNIS","Código que identifica al insumo en el Compendio Nacional de Insumos para la Salud. Va en la receta."],
+["CNIS","Compendio Nacional de Insumos para la Salud. Agrupa, caracteriza y codifica insumos; sustituyó al Cuadro Básico y al Catálogo de Insumos."],
+["Conciliación de medicamentos","Comparación sistemática entre lo prescrito, lo que la persona realmente toma y lo que se prescribirá, para resolver duplicidades, omisiones e interacciones."],
+["Denominación genérica","Nombre del medicamento que identifica la sustancia activa, reconocido internacionalmente y aceptado por la autoridad sanitaria. En instituciones públicas se prescribe en genérico."],
+["Denominación distintiva","Nombre de marca que el laboratorio asigna a su producto."],
+["ERA / EPA","Enfermería de Rol Ampliado / de Práctica Avanzada: niveles con experiencia y formación específicas que pueden prescribir de forma autónoma algunos fármacos marcados C, ERA/EPA."],
+["ESAVI","Evento supuestamente atribuible a la vacunación o inmunización."],
+["Farmacocinética","Lo que el cuerpo le hace al fármaco: absorción, distribución, metabolismo y excreción (ADME)."],
+["Farmacodinamia","Lo que el fármaco le hace al cuerpo: mecanismo de acción, receptores, efectos."],
+["Farmacovigilancia","Actividades de detección, evaluación, comprensión y prevención de eventos adversos, reacciones adversas, ESAVI y otros problemas de seguridad con medicamentos y vacunas."],
+["GPC","Guía de Práctica Clínica: recomendaciones basadas en evidencia para un padecimiento, emitidas/avaladas por la Secretaría de Salud (CENETEC)."],
+["Modalidad C","Prescripción colaborativa con el profesional de medicina, sobre diagnóstico/plan previo."],
+["Modalidad I","Prescripción inicial o autónoma de enfermería, tras valoración completa, sin intervención del médico."],
+["PRM","Problema relacionado con la medicación."],
+["RAM","Reacción adversa a medicamento: respuesta nociva y no intencionada a dosis normalmente utilizadas."],
+["SRAM","Sospecha de reacción adversa a medicamento. Se notifica sin esperar certeza."],
+["Teach-back","Verificación de comprensión: la persona repite con sus palabras las indicaciones."],
+["Vida media","Tiempo en que la concentración plasmática de un fármaco se reduce a la mitad."]
+];
+function renderGloss(){
+ var q=$("#glossFilter").value.trim().toLowerCase();
+ var out=GLOSS.filter(function(g){return !q||(g[0]+" "+g[1]).toLowerCase().indexOf(q)>=0;})
+  .map(function(g){return "<div class='card'><b>"+g[0]+"</b><p>"+g[1]+"</p></div>";}).join("");
+ $("#glossList").innerHTML=out||"<div class='card'>Sin resultados. Prueba con otra palabra.</div>";
+}
+$("#glossFilter").addEventListener("input",renderGloss);renderGloss();
+</script>
+</body>
+</html>
